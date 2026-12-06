@@ -14,7 +14,7 @@
   }
 
   function createTileLayers() {
-    const osmStreet = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    const osmStreet = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution: "&copy; OpenStreetMap"
     });
@@ -23,18 +23,21 @@
         maxZoom: 19,
         attribution: "&copy; Esri World Imagery"
       }),
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png", {
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}", {
         maxZoom: 19,
-        subdomains: "abcd",
+        opacity: 0.85
+      }),
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 19,
         opacity: 0.92
       })
     ]);
-    const cartoDark = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+    // 100% API-key-free dark 1:10.000 map using real OSM streets/buildings + CSS dark palette on tile pane
+    const osmDark = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
-      subdomains: "abcd",
-      attribution: "&copy; OpenStreetMap &copy; CARTO"
+      attribution: "&copy; OpenStreetMap"
     });
-    return { street: osmStreet, sat: esriSat, dark: cartoDark };
+    return { street: osmStreet, sat: esriSat, dark: osmDark };
   }
 
   function buildHubIcon() {
@@ -170,12 +173,14 @@
     // Layer Switcher buttons (Sokak 1:10.000 / HD Uydu / Koyu) + Theme sync
     let activeBase = layers[initLayerKey];
     let activeKey = initLayerKey;
+    mapEl.classList.toggle("ykt-map-dark", initLayerKey === "dark");
     const setLayer = key => {
       if (!layers[key]) return;
       map.removeLayer(activeBase);
       activeBase = layers[key];
       activeKey = key;
       activeBase.addTo(map);
+      mapEl.classList.toggle("ykt-map-dark", key === "dark");
       container.querySelectorAll("[data-map-layer]").forEach(b => b.classList.toggle("is-active", b.dataset.mapLayer === key));
     };
     if (isDarkInit) container.querySelectorAll("[data-map-layer]").forEach(b => b.classList.toggle("is-active", b.dataset.mapLayer === "dark"));
@@ -266,12 +271,14 @@
 
     let activeBase = layers[initLayerKey];
     let activeKey = initLayerKey;
+    mapEl.classList.toggle("ykt-map-dark", initLayerKey === "dark");
     const setLayer = key => {
       if (!layers[key]) return;
       map.removeLayer(activeBase);
       activeBase = layers[key];
       activeKey = key;
       activeBase.addTo(map);
+      mapEl.classList.toggle("ykt-map-dark", key === "dark");
       container.querySelectorAll("[data-map-layer]").forEach(b => b.classList.toggle("is-active", b.dataset.mapLayer === key));
     };
     if (isDarkInit) container.querySelectorAll("[data-map-layer]").forEach(b => b.classList.toggle("is-active", b.dataset.mapLayer === "dark"));
