@@ -1,13 +1,5 @@
-const CACHE_NAME = "ykt-transporter-v3";
-const PRECACHE = [
-  "./",
-  "./index.html",
-  "./kurumsal.html",
-  "./cozumler.html",
-  "./filomuz.html",
-  "./blog.html",
-  "./iletisim.html",
-  "./kvkk.html",
+const CACHE_NAME = "ykt-transporter-v4";
+const STATIC_ASSETS = [
   "./css/main.css",
   "./js/config.js",
   "./js/wasm-engine.js",
@@ -30,9 +22,9 @@ const PRECACHE = [
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(PRECACHE))
+      .then(cache => cache.addAll(STATIC_ASSETS))
       .then(() => self.skipWaiting())
-      .catch(() => {})
+      .catch(() => self.skipWaiting())
   );
 });
 
@@ -45,13 +37,17 @@ self.addEventListener("activate", event => {
 });
 
 self.addEventListener("fetch", event => {
+  // Never intercept page navigations so HTML subpages & redirects always work natively
+  if (event.request.mode === "navigate") return;
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith(".html") || url.pathname === "/") return;
+
   event.respondWith(
     caches.match(event.request).then(cached => {
       const networkFetch = fetch(event.request).then(resp => {
-        if (resp && resp.status === 200) {
+        if (resp && resp.status === 200 && !resp.redirected && resp.type === "basic") {
           const clone = resp.clone();
           caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
         }

@@ -1,8 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
+  "rewrites": [
+    { "source": "/kurumsal", "destination": "/kurumsal.html" },
+    { "source": "/cozumler", "destination": "/cozumler.html" },
+    { "source": "/filomuz", "destination": "/filomuz.html" },
+    { "source": "/blog", "destination": "/blog.html" },
+    { "source": "/iletisim", "destination": "/iletisim.html" },
+    { "source": "/kvkk", "destination": "/kvkk.html" }
+  ],
   "headers": [
     {
       "source": "/wasm/(.*)\\.wasm",
