@@ -1,30 +1,18 @@
-name: Verify WASM & Deploy Pages
+name: Verify WASM & Static Assets
 
 on:
   push:
     branches: ["main"]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: true
-
 jobs:
-  verify-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  verify:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify compiled WebAssembly binary & HTML entrypoints
+      - name: Verify compiled WebAssembly binary & static site files
         run: |
           node -e '
             const fs = require("fs");
@@ -33,21 +21,10 @@ jobs:
             const mod = new WebAssembly.Module(buf);
             const inst = new WebAssembly.Instance(mod);
             const abi = inst.exports.wasm_abi_version();
-            const km = inst.exports.approx_geodesic_km(38.7312, 35.4787, 48.1351, 11.5820);
+            const km = inst.exports.approx_geodesic_km(38.7595, 35.3834, 48.1351, 11.5820);
             console.log("WASM verified! ABI:", abi, "Kayseri->Munich km:", km.toFixed(1));
           '
-          for f in index.html kurumsal.html cozumler.html filomuz.html blog.html teklif-alin.html iletisim.html kvkk.html vercel.json; do
+          for f in index.html kurumsal.html cozumler.html filomuz.html blog.html iletisim.html kvkk.html vercel.json assets/models/ykt-semi-truck.glb assets/img/logo-ykt.png; do
             test -f "$f" || (echo "Missing $f" && exit 1)
           done
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          test ! -f teklif-alin.html || (echo "teklif-alin.html must stay removed" && exit 1)

@@ -24,7 +24,7 @@
 ### 1. 1:10.000 Ölçekli Yüksek Detaylı Harita Motoru (`js/map-engine.js`)
 - **Leaflet 1.9.4** ile **Anbar Mah. Nakliyeciler Sitesi No:67** konumunda doğrudan **Zoom 16 (~1:10.000 sokak & yapı ölçeği)** ile açılır ve canlı sayısal ölçek göstergesi (`1 : 10.000 · Z16`) sunar.
 - **3 Harita Katmanı:** OpenStreetMap Sokak, Esri World Imagery **HD Uydu** (+ etiket katmanı) ve Carto Koyu Lojistik görünümü.
-- **Gerçek Uluslararası Güzergâhlar:** Türkiye, Balkanlar, Avrupa, Avrasya karayolu koridorları ve Akdeniz denizyolu hatları + canlı **WebAssembly** mesafe, transit süre, navlun ve CO₂ telemetrisi.
+- **Gerçek Uluslararası Güzergâhlar:** Türkiye, Balkanlar, Avrupa, Avrasya karayolu koridorları ve Akdeniz denizyolu hatları + canlı **WebAssembly** mesafe, transit süre ve CO₂ bilgisi.
 
 ### 2. Gerçek 3D GLB Çekici-Treyler & WebAssembly Yükleme Simülatörü (`js/three-scenes.js`)
 - `assets/models/ykt-semi-truck.glb` gerçek yüksek poligonlu çekici-treyler 3D modeli (`GLTFLoader` + `OrbitControls` + PMREM stüdyo PBR yansıma + YKT Transport yan giydirme).
@@ -47,7 +47,8 @@
 
 ## Yayınlama (Vercel & GitHub Pages)
 
-- **GitHub Pages:** `.github/workflows/deploy-pages.yml` her `main` push işleminde `.wasm` modülünü doğrulayıp otomatik yayınlar (`https://quantro11.github.io/ykt-transporter/`).
+- **Canlı Adres (Vercel):** https://ykttransport.vercel.app
+- **Amaç:** Yalnızca kurumsal tanıtım ve bilgilendirme (site üzerinden teklif/form/satın alma işlemi yapılmaz).
 - **Vercel:** `vercel.json` dosyası `application/wasm` ve `model/gltf-binary` başlıklarını otomatik ayarlar.
 
 ---

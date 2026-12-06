@@ -1,4 +1,4 @@
-const CACHE_NAME = "ykt-transporter-v2";
+const CACHE_NAME = "ykt-transporter-v3";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -6,7 +6,6 @@ const PRECACHE = [
   "./cozumler.html",
   "./filomuz.html",
   "./blog.html",
-  "./teklif-alin.html",
   "./iletisim.html",
   "./kvkk.html",
   "./css/main.css",

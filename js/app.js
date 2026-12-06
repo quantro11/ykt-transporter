@@ -171,12 +171,8 @@
     if (window.YKT_3D) window.YKT_3D.initTrailerOptimizer3D(el);
   });
 
-  /* 7. WASM Canlı Durum Rozeti & Hero Hızlı Teklif WASM Hesaplayıcı */
+  /* 7. WASM Canlı Durum Rozeti */
   if (window.YKT_WASM) {
-    const hourUnit = () => {
-      const l = window.YKT_I18N ? window.YKT_I18N.get() : "tr";
-      return l === "en" ? "h" : l === "de" ? "Std." : "sa";
-    };
     const updateWasmBadges = eng => {
       const l = window.YKT_I18N ? window.YKT_I18N.get() : "tr";
       const okWord = l === "en" ? "Active" : l === "de" ? "Aktiv" : "Aktif";
@@ -193,112 +189,9 @@
     window.addEventListener("ykt:lang-change", () => {
       if (lastWasmEng) updateWasmBadges(lastWasmEng);
     });
-
-    const quickForm = d.querySelector(".quick");
-    if (quickForm) {
-      const sel = quickForm.querySelector('[name="hizmet"]');
-      const inpFrom = quickForm.querySelector('[name="nereden"]');
-      const inpTo = quickForm.querySelector('[name="nereye"]');
-      const outKm = quickForm.querySelector("[data-q-km]");
-      const outHrs = quickForm.querySelector("[data-q-hrs]");
-      const outEur = quickForm.querySelector("[data-q-eur]");
-
-      const recalcQuick = async () => {
-        const est = await window.YKT_WASM.estimateShipment({
-          from: (inpFrom && inpFrom.value.trim()) || "Kayseri",
-          to: (inpTo && inpTo.value.trim()) || "Münih",
-          modeName: sel ? sel.value : "Karayolu Taşımacılığı",
-          weightKg: 9500,
-          volumeM3: 38,
-          customs: 0
-        });
-        if (outKm) outKm.textContent = est.routeKm.toLocaleString("tr-TR") + " km";
-        if (outHrs) outHrs.textContent = `~${est.transitHours} ${hourUnit()}`;
-        if (outEur) outEur.textContent = "€" + est.priceEur.toLocaleString("tr-TR");
-      };
-      [sel, inpFrom, inpTo].forEach(el => {
-        if (!el) return;
-        el.addEventListener("input", recalcQuick);
-        el.addEventListener("change", recalcQuick);
-      });
-      window.addEventListener("ykt:lang-change", recalcQuick);
-      recalcQuick();
-    }
   }
 
-  /* 8. Teklif Alın Sayfası: URL Parametreleri + Canlı WASM Fiyat Hesabı + Form Gönderimi */
-  const quoteForm = d.getElementById("ykt-quote-form");
-  if (quoteForm) {
-    const params = new URLSearchParams(location.search);
-    const pHizmet = params.get("hizmet");
-    const pFrom = params.get("nereden");
-    const pTo = params.get("nereye");
-    if (pHizmet) {
-      const r = quoteForm.querySelector(`input[name="hizmet"][value="${pHizmet}"]`);
-      if (r) r.checked = true;
-    }
-    if (pFrom) { const f = quoteForm.querySelector('input[name="nereden"]'); if (f) f.value = pFrom; }
-    if (pTo) { const t = quoteForm.querySelector('input[name="nereye"]'); if (t) t.value = pTo; }
-
-    const liveBox = d.getElementById("wasm-quote-live");
-    const updateQuoteLive = async () => {
-      if (!window.YKT_WASM || !liveBox) return;
-      const fd = new FormData(quoteForm);
-      const kg = parseFloat(String(fd.get("agirlik") || "8500").replace(",", ".")) || 8500;
-      const adet = parseInt(String(fd.get("adet") || "12"), 10) || 12;
-      const est = await window.YKT_WASM.estimateShipment({
-        from: fd.get("nereden") || "Kayseri",
-        to: fd.get("nereye") || "Münih",
-        modeName: fd.get("hizmet") || "Karayolu Taşımacılığı",
-        weightKg: kg,
-        volumeM3: Math.max(8, adet * 2.2),
-        hazmat: fd.get("tehlikeli") === "Evet" ? 1 : 0,
-        insured: fd.get("sigorta") === "Evet" ? 1 : 0,
-        customs: 0
-      });
-      liveBox.innerHTML = `
-        <p class="side-cta__eyebrow">CANLI WEBASSEMBLY TAHMİNİ (${est.isWasm ? "WASM" : "JS"})</p>
-        <p class="side-cta__title" style="margin-bottom:14px">€${est.priceEur.toLocaleString("tr-TR")} <small style="font-size:14px;opacity:.75">tahmini navlun</small></p>
-        <ul class="checks checks--sm">
-          <li>Mesafe: <strong>${est.routeKm.toLocaleString("tr-TR")} km</strong></li>
-          <li>Tahmini Transit: <strong>~${est.transitHours} saat (${est.transitDays} gün)</strong></li>
-          <li>Karbon Ayak İzi: <strong>${est.co2Kg.toLocaleString("tr-TR")} kg CO₂</strong></li>
-        </ul>`;
-    };
-    quoteForm.addEventListener("input", updateQuoteLive);
-    quoteForm.addEventListener("change", updateQuoteLive);
-    updateQuoteLive();
-
-    quoteForm.addEventListener("submit", e => {
-      e.preventDefault();
-      const notice = d.getElementById("quote-notice");
-      const refNo = "YKT-" + Math.floor(100000 + Math.random() * 900000);
-      const fd = new FormData(quoteForm);
-      if (notice) {
-        notice.className = "notice notice--ok is-show";
-        notice.innerHTML = `Teklif talebiniz alındı! Referans No: <strong>${refNo}</strong> (${fd.get("hizmet")} · ${fd.get("nereden")} → ${fd.get("nereye")}). Operasyon ekibimiz 0541 108 62 83 hattımızdan en kısa sürede dönüş yapacaktır.`;
-        notice.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-      quoteForm.reset();
-    });
-  }
-
-  /* 9. İletişim Formu Gönderimi */
-  const contactForm = d.getElementById("ykt-contact-form");
-  if (contactForm) {
-    contactForm.addEventListener("submit", e => {
-      e.preventDefault();
-      const notice = d.getElementById("contact-notice");
-      const refNo = "MSG-" + Math.floor(10000 + Math.random() * 90000);
-      if (notice) {
-        notice.className = "notice notice--ok is-show";
-        notice.innerHTML = `Mesajınız YKT Transporter operasyon merkezine ulaştı (Kayıt No: <strong>${refNo}</strong>). En kısa sürede dönüş yapacağız.`;
-      }
-      contactForm.reset();
-    });
-  }
-
-  /* 10. Galeri Lightbox */
+  /* 8. Galeri Lightbox */
   const gal = d.querySelector("[data-lightbox]");
   const box = d.querySelector(".lightbox");
   if (gal && box && box.showModal) {

@@ -18,7 +18,7 @@ window.YKT_CONFIG = {
     phoneHref: "+905411086283",
     whatsappDisplay: "0541 108 62 83",
     whatsappHref: "905411086283",
-    whatsappMessage: "Merhaba, YKT Transporter (Yerlikaya Transport) taşımacılık hizmetleri hakkında bilgi ve teklif almak istiyorum.",
+    whatsappMessage: "Merhaba, YKT Transporter (Yerlikaya Transport) taşımacılık hizmetleri hakkında bilgi almak istiyorum.",
     email: "ykttransport@yerlikayatransport.com",
     address: "Anbar Mah. Nakliyeciler Sitesi No:67, Melikgazi / Kayseri",
     mapsQuery: "Anbar+Mah.+Nakliyeciler+Sitesi+No:67+Melikgazi+Kayseri",

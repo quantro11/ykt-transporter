@@ -160,7 +160,6 @@
           </div>
           <div class="route3d__metrics">
             <span><strong>~${est.transitHours} sa</strong>Transit</span>
-            <span><strong>€${est.priceEur.toLocaleString("tr-TR")}</strong>Tahmini Navlun</span>
             <span><strong>${est.co2Kg.toLocaleString("tr-TR")} kg</strong>CO₂</span>
           </div>`;
       }
