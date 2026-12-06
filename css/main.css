@@ -850,3 +850,105 @@ figure { margin: 0 }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important }
   .js .reveal { opacity: 1; transform: none }
 }
+
+/* =====================================================================
+   TEMA DEĞİŞTİRİCİ & KOYU MOD (LIGHT / DARK MODE)
+   ===================================================================== */
+.theme-toggle {
+  display: inline-grid; place-items: center; flex: none;
+  width: 38px; height: 38px; padding: 0; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .35);
+  background: transparent; color: #fff; cursor: pointer;
+  transition: background .25s, border-color .25s, color .25s, transform .25s var(--ease);
+}
+.theme-toggle:hover { background: rgba(255, 255, 255, .14); transform: translateY(-1px) }
+.theme-toggle svg { width: 18px; height: 18px }
+.site-header.is-stuck .theme-toggle { border-color: rgba(47, 36, 131, .25); color: var(--ink) }
+.site-header.is-stuck .theme-toggle:hover { background: var(--soft) }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0B0D1D;
+  --soft: #12162E;
+  --ink: #F2F4FF;
+  --text: #C4C8E2;
+  --muted: #9398B8;
+  --line: rgba(255, 255, 255, .12);
+  --red-soft: rgba(227, 0, 15, .2);
+  --shadow: 0 24px 56px -22px rgba(0, 0, 0, .78);
+  --shadow-sm: 0 10px 26px -14px rgba(0, 0, 0, .65);
+}
+html[data-theme="dark"] body { background: var(--bg); color: var(--text) }
+html[data-theme="dark"] .site-header.is-stuck {
+  background: rgba(11, 13, 29, .94);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 12px 32px -18px rgba(0, 0, 0, .75);
+}
+html[data-theme="dark"] .site-header.is-stuck .brand__name { color: #F2F4FF }
+html[data-theme="dark"] .site-header.is-stuck .brand__name b { color: #FF7A3D }
+html[data-theme="dark"] .site-header.is-stuck .brand__sub { color: #A6ACC9 }
+html[data-theme="dark"] .site-header.is-stuck .nav__list > li > a { color: #E4E7FA }
+html[data-theme="dark"] .site-header.is-stuck .nav__list > li > a:hover,
+html[data-theme="dark"] .site-header.is-stuck .nav__list > li.current-menu-item > a { background: rgba(255, 255, 255, .1); color: #fff }
+html[data-theme="dark"] .site-header.is-stuck .lang-switch__btn,
+html[data-theme="dark"] .site-header.is-stuck .theme-toggle { border-color: rgba(255, 255, 255, .25); color: #F2F4FF }
+html[data-theme="dark"] .site-header.is-stuck .head-phone { color: #F2F4FF }
+html[data-theme="dark"] .site-header.is-stuck .burger { background: rgba(255, 255, 255, .1) }
+html[data-theme="dark"] .site-header.is-stuck .burger span { background: #F2F4FF }
+
+html[data-theme="dark"] .sub-menu,
+html[data-theme="dark"] .lang-switch__menu {
+  background: #161A38; border: 1px solid var(--line); box-shadow: 0 26px 56px -18px rgba(0, 0, 0, .75);
+}
+html[data-theme="dark"] .sub-menu a,
+html[data-theme="dark"] .lang-switch__menu button { color: #E8EBFC }
+html[data-theme="dark"] .sub-menu a:hover,
+html[data-theme="dark"] .lang-switch__menu button:hover { background: rgba(255, 255, 255, .08); color: #FF6B74 }
+
+html[data-theme="dark"] .btn--outline { --fg: #C5CEFF; border-color: #7D8BFF }
+html[data-theme="dark"] .btn--outline:hover { --bg: var(--navy); --fg: #fff; border-color: var(--navy) }
+html[data-theme="dark"] .link-arrow { color: #A6B2FF }
+html[data-theme="dark"] .link-arrow:hover { color: #FF6B74 }
+
+html[data-theme="dark"] .step__ico { background: #161A38; border-color: var(--line); color: #A6B2FF }
+html[data-theme="dark"] .step__no { border-color: #0B0D1D }
+html[data-theme="dark"] .network { background: linear-gradient(180deg, #0B0D1D, #12162E) }
+html[data-theme="dark"] .region,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .faq__item,
+html[data-theme="dark"] .value,
+html[data-theme="dark"] .article-dialog {
+  background: #161A38; border-color: var(--line); color: var(--text);
+}
+html[data-theme="dark"] .faq__item summary { color: #F2F4FF }
+html[data-theme="dark"] .faq__item summary span { background: rgba(255, 255, 255, .1) }
+html[data-theme="dark"] .faq__item summary span::before,
+html[data-theme="dark"] .faq__item summary span::after { background: #F2F4FF }
+html[data-theme="dark"] .side-box { background: #12162E; border: 1px solid var(--line) }
+html[data-theme="dark"] .side-nav button,
+html[data-theme="dark"] .side-nav a { background: #161A38; color: #E8EBFC }
+html[data-theme="dark"] .side-nav button:hover,
+html[data-theme="dark"] .side-nav a:hover,
+html[data-theme="dark"] .side-nav .is-active button,
+html[data-theme="dark"] .side-nav .is-active a { background: var(--navy); color: #fff }
+html[data-theme="dark"] .contact-cards li { background: #161A38; border: 1px solid var(--line) }
+html[data-theme="dark"] .contact-cards li > span { background: #20264F; color: #FF6B74 }
+html[data-theme="dark"] .contact-cards a { color: #F2F4FF }
+html[data-theme="dark"] .cat-pills button,
+html[data-theme="dark"] .search { background: #161A38; color: #E8EBFC; border: 1px solid var(--line) }
+html[data-theme="dark"] .cat-pills button.is-active,
+html[data-theme="dark"] .cat-pills button:hover { background: var(--navy); color: #fff; border-color: var(--navy) }
+html[data-theme="dark"] .article-dialog__close { background: rgba(255, 255, 255, .1); color: #fff }
+html[data-theme="dark"] .seo-text__body::after { background: linear-gradient(180deg, rgba(11, 13, 29, 0), #0B0D1D) }
+html[data-theme="dark"] .opt3d,
+html[data-theme="dark"] .network__map { border: 1px solid rgba(255, 255, 255, .1) }
+html[data-theme="dark"] .opt3d__controls select { background: #1D234A; color: #F2F4FF; border-color: rgba(255, 255, 255, .18) }
+html[data-theme="dark"] .leaflet-popup-content-wrapper,
+html[data-theme="dark"] .leaflet-popup-tip { background: #161A38; color: #F2F4FF }
+html[data-theme="dark"] .ykt-popup strong { color: #FFFFFF }
+html[data-theme="dark"] .ykt-popup p { color: #C4C8E2 }
+html[data-theme="dark"] .ykt-popup a { color: #90A4FF }
+@media (max-width: 1040px) {
+  html[data-theme="dark"] .nav { background: #0E1128 }
+  html[data-theme="dark"] .nav__list > li > a { color: #F2F4FF }
+}

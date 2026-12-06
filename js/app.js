@@ -30,6 +30,52 @@
     });
   }
 
+  /* 0b. Light / Dark Mod Değiştirici (Tüm Sayfalar + Harita Senkronizasyonu) */
+  (() => {
+    const THEME_KEY = "ykt_theme";
+    const ICON_MOON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>`;
+    const ICON_SUN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`;
+    const getTheme = () => (root.dataset.theme === "dark" ? "dark" : "light");
+    const getLabel = theme => {
+      const l = window.YKT_I18N ? window.YKT_I18N.get() : "tr";
+      if (l === "en") return theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+      if (l === "de") return theme === "dark" ? "Zum hellen Modus wechseln" : "Zum dunklen Modus wechseln";
+      return theme === "dark" ? "Açık moda geç" : "Koyu moda geç";
+    };
+    const updateButtons = theme => {
+      const lbl = getLabel(theme);
+      d.querySelectorAll(".theme-toggle").forEach(btn => {
+        btn.innerHTML = theme === "dark" ? ICON_SUN : ICON_MOON;
+        btn.setAttribute("aria-label", lbl);
+        btn.setAttribute("title", lbl);
+        btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      });
+      const metaTheme = d.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0B0D1D" : "#16134A");
+    };
+    const setTheme = theme => {
+      if (theme === "dark") root.dataset.theme = "dark";
+      else delete root.dataset.theme;
+      try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+      updateButtons(theme);
+      window.dispatchEvent(new CustomEvent("ykt:theme-change", { detail: { theme } }));
+    };
+
+    d.querySelectorAll(".site-header__cta").forEach(cta => {
+      if (cta.querySelector(".theme-toggle")) return;
+      const btn = d.createElement("button");
+      btn.type = "button";
+      btn.className = "theme-toggle";
+      btn.addEventListener("click", () => setTheme(getTheme() === "dark" ? "light" : "dark"));
+      const langSw = cta.querySelector(".lang-switch");
+      if (langSw) langSw.insertAdjacentElement("afterend", btn);
+      else cta.prepend(btn);
+    });
+    updateButtons(getTheme());
+    window.addEventListener("ykt:lang-change", () => updateButtons(getTheme()));
+    window.YKT_THEME = { get: getTheme, set: setTheme };
+  })();
+
   /* 1. Yapışkan Başlık + Okuma İlerleme Halkası + Yukarı Çık */
   const header = d.querySelector(".site-header");
   let ticking = false;

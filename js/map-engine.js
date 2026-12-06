@@ -68,6 +68,8 @@
     const dests = cfg.destinations || [];
 
     const layers = createTileLayers();
+    const isDarkInit = document.documentElement.dataset.theme === "dark";
+    const initLayerKey = isDarkInit ? "dark" : "street";
     // Zoom 15.5 at Kayseri 38.76°N -> literally 1:10.000 street & building detail!
     const map = L.map(mapEl, {
       center: hub,
@@ -75,7 +77,7 @@
       zoomSnap: 0.5,
       zoomControl: true,
       scrollWheelZoom: false,
-      layers: [layers.street]
+      layers: [layers[initLayerKey]]
     });
 
     L.control.scale({ metric: true, imperial: false, maxWidth: 160, position: "bottomleft" }).addTo(map);
@@ -165,17 +167,24 @@
       }
     }
 
-    // Layer Switcher buttons (Sokak 1:10.000 / HD Uydu / Koyu)
-    let activeBase = layers.street;
+    // Layer Switcher buttons (Sokak 1:10.000 / HD Uydu / Koyu) + Theme sync
+    let activeBase = layers[initLayerKey];
+    let activeKey = initLayerKey;
+    const setLayer = key => {
+      if (!layers[key]) return;
+      map.removeLayer(activeBase);
+      activeBase = layers[key];
+      activeKey = key;
+      activeBase.addTo(map);
+      container.querySelectorAll("[data-map-layer]").forEach(b => b.classList.toggle("is-active", b.dataset.mapLayer === key));
+    };
+    if (isDarkInit) container.querySelectorAll("[data-map-layer]").forEach(b => b.classList.toggle("is-active", b.dataset.mapLayer === "dark"));
     container.querySelectorAll("[data-map-layer]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const key = btn.dataset.mapLayer;
-        if (!layers[key]) return;
-        map.removeLayer(activeBase);
-        activeBase = layers[key];
-        activeBase.addTo(map);
-        container.querySelectorAll("[data-map-layer]").forEach(b => b.classList.toggle("is-active", b === btn));
-      });
+      btn.addEventListener("click", () => setLayer(btn.dataset.mapLayer));
+    });
+    window.addEventListener("ykt:theme-change", e => {
+      if (activeKey === "sat") return;
+      setLayer(e.detail && e.detail.theme === "dark" ? "dark" : "street");
     });
 
     // Focus YKT HQ at exact 1:10.000 scale (Zoom 15.5)
@@ -221,13 +230,15 @@
     const cfg = window.YKT_CONFIG;
     const hub = [cfg.brand.hubCoords.lat, cfg.brand.hubCoords.lon];
     const layers = createTileLayers();
+    const isDarkInit = document.documentElement.dataset.theme === "dark";
+    const initLayerKey = isDarkInit ? "dark" : "street";
 
     const map = L.map(mapEl, {
       center: hub,
       zoom: 15.5, // exact 1:10.000 street & building detail at 38.76°N
       zoomSnap: 0.5,
       scrollWheelZoom: false,
-      layers: [layers.street]
+      layers: [layers[initLayerKey]]
     });
     L.control.scale({ metric: true, imperial: false, maxWidth: 160, position: "bottomleft" }).addTo(map);
 
@@ -253,16 +264,23 @@
 
     L.circle(hub, { radius: 160, color: "#E3000F", weight: 2, fillColor: "#E3000F", fillOpacity: 0.08, dashArray: "6 6" }).addTo(map);
 
-    let activeBase = layers.street;
+    let activeBase = layers[initLayerKey];
+    let activeKey = initLayerKey;
+    const setLayer = key => {
+      if (!layers[key]) return;
+      map.removeLayer(activeBase);
+      activeBase = layers[key];
+      activeKey = key;
+      activeBase.addTo(map);
+      container.querySelectorAll("[data-map-layer]").forEach(b => b.classList.toggle("is-active", b.dataset.mapLayer === key));
+    };
+    if (isDarkInit) container.querySelectorAll("[data-map-layer]").forEach(b => b.classList.toggle("is-active", b.dataset.mapLayer === "dark"));
     container.querySelectorAll("[data-map-layer]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const key = btn.dataset.mapLayer;
-        if (!layers[key]) return;
-        map.removeLayer(activeBase);
-        activeBase = layers[key];
-        activeBase.addTo(map);
-        container.querySelectorAll("[data-map-layer]").forEach(b => b.classList.toggle("is-active", b === btn));
-      });
+      btn.addEventListener("click", () => setLayer(btn.dataset.mapLayer));
+    });
+    window.addEventListener("ykt:theme-change", e => {
+      if (activeKey === "sat") return;
+      setLayer(e.detail && e.detail.theme === "dark" ? "dark" : "street");
     });
 
     map.on("click", () => map.scrollWheelZoom.enable());

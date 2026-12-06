@@ -1,4 +1,4 @@
-const CACHE_NAME = "ykt-transporter-v4";
+const CACHE_NAME = "ykt-transporter-v5";
 const STATIC_ASSETS = [
   "./css/main.css",
   "./js/config.js",
