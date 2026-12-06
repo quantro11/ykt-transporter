@@ -9,9 +9,10 @@
 <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="canonical" href="https://ykttransport.vercel.app/filomuz">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="tr" href="https://ykttransport.vercel.app/filomuz?lang=tr">
+<link rel="alternate" hreflang="en" href="https://ykttransport.vercel.app/filomuz?lang=en">
+<link rel="alternate" hreflang="de" href="https://ykttransport.vercel.app/filomuz?lang=de">
+<link rel="alternate" hreflang="x-default" href="https://ykttransport.vercel.app/filomuz">
 <title>Filomuz &amp; 3D Galeri | YKT Transporter (Yerlikaya Transport)</title>
 <meta name="description" content="YKT Transporter (Yerlikaya Transport) modern araç filosu, gerçek 3D GLB tır yükleme simülatörü ve fotoğraf galerisi.">
 <meta property="og:type" content="website">
@@ -21,10 +22,12 @@
 <meta property="og:image" content="https://ykttransport.vercel.app/assets/img/og-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Anasayfa","item":"https://ykttransport.vercel.app/"},{"@type":"ListItem","position":2,"name":"Filomuz","item":"https://ykttransport.vercel.app/filomuz"}]}</script>
-<script>document.documentElement.classList.add('js');try{var u=new URLSearchParams(location.search).get('theme'),t=u||localStorage.getItem('ykt_theme');if(t==='dark'){document.documentElement.dataset.theme='dark';if(u)localStorage.setItem('ykt_theme','dark')}else if(u==='light'){localStorage.setItem('ykt_theme','light')}}catch(e){}</script>
+<script src="/js/theme-init.js"></script>
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="./css/main.css">
 </head>
-<body>
+<body data-page-key="filomuz">
+<noscript><div class="noscript-bar">3D tır inceleyici için JavaScript gereklidir. YKT Transporter · 0541 108 62 83</div></noscript>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 <div class="topbar">
   <div class="wrap topbar__in">
@@ -75,7 +78,7 @@
 
 <main id="icerik" class="site-main">
   <section class="page-hero">
-    <div class="page-hero__media"><img src="./assets/img/about-fleet.jpg" alt="YKT Transporter tır filosu"></div>
+    <div class="page-hero__media"><img src="./assets/img/about-fleet.jpg" width="896" height="1200" alt="YKT Transporter tır filosu"></div>
     <div class="page-hero__shade"></div>
     <div class="wrap page-hero__in">
       <nav class="crumbs" aria-label="Sayfa yolu"><a href="./index.html" data-i18n="nav_home">Anasayfa</a><span class="sep">/</span><span data-i18n="nav_fleet">Filomuz</span></nav>
@@ -87,7 +90,7 @@
 
   <section class="section section--tight">
     <div class="wrap">
-      <div class="opt3d" data-optimizer-3d style="margin-bottom:56px">
+      <div class="opt3d u-mb-56" data-optimizer-3d>
         <div class="opt3d__stage">
           <span class="opt3d__badge">3D GLB Tır Yükleniyor…</span>
           <canvas class="opt3d__canvas" aria-label="Gerçek 3D GLB Tır ve Euro Palet Simülatörü"></canvas>
@@ -107,15 +110,15 @@
         <div class="opt3d__controls">
           <div>
             <h3 data-i18n="sim_h3">3D Treyler &amp; Palet Optimizasyonu</h3>
-            <p style="color:#BFC1DA;font-size:14.5px;margin-top:6px" data-i18n="sim_p">Gövdeyi 360° döndürün, X-Ray moduna geçerek treyler içi palet yerleşimini görün.</p>
+            <p class="opt3d__lead" data-i18n="sim_p">Gövdeyi 360° döndürün, X-Ray moduna geçerek treyler içi palet yerleşimini görün.</p>
           </div>
           <label class="field">
             <span data-i18n="sim_veh_lbl">Araç / Ekipman Tipi</span>
             <select data-opt-type>
-              <option value="0">Standart Tenteli Treyler (13.6m · 33 Palet)</option>
-              <option value="1">Mega Treyler Çift Kat (13.6m · 66 Palet)</option>
-              <option value="2">40ft HC Denizyolu Konteyneri (48 Palet)</option>
-              <option value="3">YKT Ekspres Panelvan (6 Palet)</option>
+              <option value="0" data-i18n="veh_0">Standart Tenteli Treyler (13.6m · 33 Palet)</option>
+              <option value="1" data-i18n="veh_1">Mega Treyler Çift Kat (13.6m · 66 Palet)</option>
+              <option value="2" data-i18n="veh_2">40ft HC Denizyolu Konteyneri (48 Palet)</option>
+              <option value="3" data-i18n="veh_3">YKT Ekspres Panelvan (6 Palet)</option>
             </select>
           </label>
           <label class="field">
@@ -139,18 +142,18 @@
       </div>
 
       <div class="gallery-grid" data-lightbox>
-        <a class="gallery-grid__item reveal" href="./assets/img/about-hq.jpg"><img src="./assets/img/about-hq.jpg" alt="YKT Transporter Kayseri Genel Merkezi" loading="lazy"></a>
-        <a class="gallery-grid__item reveal" href="./assets/img/about-fleet.jpg"><img src="./assets/img/about-fleet.jpg" alt="YKT Transporter Çekici Filosu" loading="lazy"></a>
-        <a class="gallery-grid__item reveal" href="./assets/img/svc-karayolu.jpg"><img src="./assets/img/svc-karayolu.jpg" alt="YKT Transporter Karayolu Seferi" loading="lazy"></a>
-        <a class="gallery-grid__item reveal" href="./assets/img/svc-denizyolu.jpg"><img src="./assets/img/svc-denizyolu.jpg" alt="YKT Transporter Denizyolu Konteyner Operasyonu" loading="lazy"></a>
-        <a class="gallery-grid__item reveal" href="./assets/img/svc-proje.jpg"><img src="./assets/img/svc-proje.jpg" alt="YKT Transporter Ağır Proje Nakliyesi" loading="lazy"></a>
-        <a class="gallery-grid__item reveal" href="./assets/img/svc-ticaret.jpg"><img src="./assets/img/svc-ticaret.jpg" alt="YKT Transporter Uluslararası Ticaret Ağı" loading="lazy"></a>
+        <a class="gallery-grid__item reveal" href="./assets/img/about-hq.jpg"><img src="./assets/img/about-hq.jpg" width="1200" height="896" alt="YKT Transporter Kayseri Genel Merkezi" loading="lazy"></a>
+        <a class="gallery-grid__item reveal" href="./assets/img/about-fleet.jpg"><img src="./assets/img/about-fleet.jpg" width="896" height="1200" alt="YKT Transporter Çekici Filosu" loading="lazy"></a>
+        <a class="gallery-grid__item reveal" href="./assets/img/svc-karayolu.jpg"><img src="./assets/img/svc-karayolu.jpg" width="1376" height="768" alt="YKT Transporter Karayolu Seferi" loading="lazy"></a>
+        <a class="gallery-grid__item reveal" href="./assets/img/svc-denizyolu.jpg"><img src="./assets/img/svc-denizyolu.jpg" width="1264" height="848" alt="YKT Transporter Denizyolu Konteyner Operasyonu" loading="lazy"></a>
+        <a class="gallery-grid__item reveal" href="./assets/img/svc-proje.jpg"><img src="./assets/img/svc-proje.jpg" width="1200" height="805" alt="YKT Transporter Ağır Proje Nakliyesi" loading="lazy"></a>
+        <a class="gallery-grid__item reveal" href="./assets/img/svc-ticaret.jpg"><img src="./assets/img/svc-ticaret.jpg" width="1200" height="805" alt="YKT Transporter Uluslararası Ticaret Ağı" loading="lazy"></a>
       </div>
     </div>
   </section>
 
   <dialog class="lightbox" aria-label="Görsel önizleme">
-    <img src="" alt="">
+    <img src="" width="1200" height="800" alt="">
     <button class="lightbox__close" type="button" aria-label="Kapat">✕</button>
     <button class="lightbox__prev" type="button" aria-label="Önceki">➜</button>
     <button class="lightbox__next" type="button" aria-label="Sonraki">➜</button>
@@ -163,14 +166,11 @@
   <div class="wrap site-footer__bottom"><p data-i18n="ft_copy">© 2026 YKT Transporter (Yerlikaya Transport). Tüm hakları saklıdır.</p><p><a href="./index.html" data-i18n="nav_home">Anasayfa</a> · <a href="./iletisim.html" data-i18n="nav_contact">İletişim</a> · <a href="./kvkk.html" data-i18n="ft_kvkk">KVKK</a></p></div>
 </footer>
 
-<script src="./assets/vendor/three.min.js" defer></script>
-<script src="./assets/vendor/GLTFLoader.js" defer></script>
-<script src="./assets/vendor/OrbitControls.js" defer></script>
 <script src="./js/config.js" defer></script>
 <script src="./js/wasm-engine.js" defer></script>
 <script src="./js/compat-engine.js" defer></script>
 <script src="./js/i18n.js" defer></script>
-<script src="./js/three-scenes.js" defer></script>
+<script src="./js/lazy-media.js" defer></script>
 <script src="./js/app.js" defer></script>
 </body>
 </html>

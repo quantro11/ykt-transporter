@@ -1,4 +1,4 @@
-name: Verify WASM & Static Assets
+name: Verify WASM, Security, A11y & Static Assets
 
 on:
   push:
@@ -6,25 +6,58 @@ on:
   workflow_dispatch:
 
 jobs:
-  verify:
+  quality-gate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify compiled WebAssembly binary & static site files
+      - name: Run full production quality gate (WASM, CSP, CLS, Links, JSON/XML)
         run: |
           node -e '
             const fs = require("fs");
-            const buf = fs.readFileSync("wasm/ykt_logistics_core.wasm");
-            if (!WebAssembly.validate(buf)) throw new Error("Invalid WebAssembly binary");
-            const mod = new WebAssembly.Module(buf);
-            const inst = new WebAssembly.Instance(mod);
+            const path = require("path");
+
+            // 1. Validate WebAssembly binary
+            const wasmBuf = fs.readFileSync("wasm/ykt_logistics_core.wasm");
+            if (!WebAssembly.validate(wasmBuf)) throw new Error("Invalid WebAssembly binary");
+            const inst = new WebAssembly.Instance(new WebAssembly.Module(wasmBuf));
             const abi = inst.exports.wasm_abi_version();
             const km = inst.exports.approx_geodesic_km(38.7595, 35.3834, 48.1351, 11.5820);
-            console.log("WASM verified! ABI:", abi, "Kayseri->Munich km:", km.toFixed(1));
+            console.log("OK WASM ABI:", abi, "Kayseri->Munich:", km.toFixed(1), "km");
+
+            // 2. Validate JSON configs
+            JSON.parse(fs.readFileSync("vercel.json", "utf8"));
+            JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
+            console.log("OK vercel.json & manifest.webmanifest valid JSON");
+
+            // 3. Verify required production files exist & forbidden files stay absent
+            const reqFiles = [
+              "index.html","kurumsal.html","cozumler.html","filomuz.html","blog.html","iletisim.html","kvkk.html",
+              "404.html","offline.html","robots.txt","sitemap.xml","llms.txt","humans.txt",".well-known/security.txt",
+              "favicon.ico","css/fonts.css","css/main.css","js/theme-init.js","js/lazy-media.js",
+              "assets/models/ykt-semi-truck.glb","assets/img/logo-ykt.png","assets/img/og-card.jpg"
+            ];
+            for (const f of reqFiles) if (!fs.existsSync(f)) throw new Error("Missing required file: " + f);
+            if (fs.existsSync("teklif-alin.html")) throw new Error("teklif-alin.html must stay removed");
+
+            // 4. Audit all HTML pages: zero inline executable scripts, zero inline style="", all <img> have width & height, zero broken local links
+            const htmlFiles = [
+              ...fs.readdirSync(".").filter(f => f.endsWith(".html") && f !== "offline.html"),
+              ...fs.readdirSync("blog").filter(f => f.endsWith(".html")).map(f => "blog/" + f)
+            ];
+            for (const f of htmlFiles) {
+              const h = fs.readFileSync(f, "utf8");
+              if (/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/i.test(h)) throw new Error("Inline script violates strict CSP in " + f);
+              if (/\sstyle="/i.test(h)) throw new Error("Inline style found in " + f);
+              if (/<form\b/i.test(h)) throw new Error("Forbidden <form> found in " + f);
+              const badImgs = h.match(/<img(?![^>]*\bwidth=)(?![^>]*\bheight=)[^>]*>/gi);
+              if (badImgs) throw new Error("Image missing width/height in " + f + ": " + badImgs[0]);
+              for (const m of h.matchAll(/(?:src|href)="(\/[^"#?]+|\.\/[^"#?]+)"/g)) {
+                const raw = m[1];
+                const rel = raw.startsWith("/") ? raw.slice(1) : path.join(path.dirname(f), raw.slice(2));
+                if (!fs.existsSync(rel)) throw new Error("Broken link in " + f + " -> " + raw);
+              }
+            }
+            console.log("OK All " + htmlFiles.length + " HTML pages passed strict CSP, CLS width/height, link & zero-form gates!");
           '
-          for f in index.html kurumsal.html cozumler.html filomuz.html blog.html iletisim.html kvkk.html 404.html offline.html robots.txt sitemap.xml llms.txt humans.txt .well-known/security.txt favicon.ico vercel.json assets/models/ykt-semi-truck.glb assets/img/logo-ykt.png assets/img/og-card.jpg; do
-            test -f "$f" || (echo "Missing $f" && exit 1)
-          done
-          test ! -f teklif-alin.html || (echo "teklif-alin.html must stay removed" && exit 1)

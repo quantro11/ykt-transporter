@@ -9,9 +9,10 @@
 <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="canonical" href="https://ykttransport.vercel.app/iletisim">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="tr" href="https://ykttransport.vercel.app/iletisim?lang=tr">
+<link rel="alternate" hreflang="en" href="https://ykttransport.vercel.app/iletisim?lang=en">
+<link rel="alternate" hreflang="de" href="https://ykttransport.vercel.app/iletisim?lang=de">
+<link rel="alternate" hreflang="x-default" href="https://ykttransport.vercel.app/iletisim">
 <title>İletişim &amp; Konum (1:10.000) | YKT Transporter (Yerlikaya Transport)</title>
 <meta name="description" content="YKT Transporter (Yerlikaya Transport) — Anbar Mah. Nakliyeciler Sitesi No:67 Melikgazi / Kayseri. Telefon & WhatsApp: 0541 108 62 83.">
 <meta property="og:type" content="website">
@@ -21,11 +22,12 @@
 <meta property="og:image" content="https://ykttransport.vercel.app/assets/img/og-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Anasayfa","item":"https://ykttransport.vercel.app/"},{"@type":"ListItem","position":2,"name":"İletişim","item":"https://ykttransport.vercel.app/iletisim"}]}</script>
-<script>document.documentElement.classList.add('js');try{var u=new URLSearchParams(location.search).get('theme'),t=u||localStorage.getItem('ykt_theme');if(t==='dark'){document.documentElement.dataset.theme='dark';if(u)localStorage.setItem('ykt_theme','dark')}else if(u==='light'){localStorage.setItem('ykt_theme','light')}}catch(e){}</script>
-<link rel="stylesheet" href="./assets/vendor/leaflet.css">
+<script src="/js/theme-init.js"></script>
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="./css/main.css">
 </head>
-<body>
+<body data-page-key="iletisim">
+<noscript><div class="noscript-bar">1:10.000 interaktif harita için JavaScript gereklidir. Adres: Anbar Mah. Nakliyeciler Sitesi No:67, Melikgazi / Kayseri · Tel: 0541 108 62 83</div></noscript>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 <div class="topbar">
   <div class="wrap topbar__in">
@@ -76,13 +78,13 @@
 
 <main id="icerik" class="site-main">
   <section class="page-hero">
-    <div class="page-hero__media"><img src="./assets/img/about-hq.jpg" alt="YKT Transporter Kayseri Genel Merkezi"></div>
+    <div class="page-hero__media"><img src="./assets/img/about-hq.jpg" width="1200" height="896" alt="YKT Transporter Kayseri Genel Merkezi"></div>
     <div class="page-hero__shade"></div>
     <div class="wrap page-hero__in">
       <nav class="crumbs" aria-label="Sayfa yolu"><a href="./index.html" data-i18n="nav_home">Anasayfa</a><span class="sep">/</span><span data-i18n="nav_contact">İletişim</span></nav>
       <p class="eyebrow eyebrow--light" data-i18n="nav_contact">İletişim</p>
       <h1 class="page-hero__title" data-i18n="cta_contact">Bize Ulaşın</h1>
-      <p class="page-hero__lead">Anbar Mah. Nakliyeciler Sitesi No:67 Melikgazi / Kayseri adresimizden, telefon veya WhatsApp üzerinden doğrudan bize ulaşabilirsiniz.</p>
+      <p class="page-hero__lead" data-i18n="ct_lead">Anbar Mah. Nakliyeciler Sitesi No:67 Melikgazi / Kayseri adresimizden, telefon veya WhatsApp üzerinden doğrudan bize ulaşabilirsiniz.</p>
     </div>
   </section>
 
@@ -91,15 +93,15 @@
       <div class="section-head">
         <div>
           <p class="eyebrow" data-i18n="nav_contact">İletişim</p>
-          <h2 class="h2">YKT Transporter <span class="text-red">İletişim Bilgileri</span></h2>
+          <h2 class="h2" data-i18n-html="ct_h2">YKT Transporter <span class="text-red">İletişim Bilgileri</span></h2>
         </div>
-        <p class="section-head__text">Operasyon ekibimize telefon, WhatsApp veya e-posta kanallarından doğrudan ulaşabilir, ofisimizi Kayseri Anbar Nakliyeciler Sitesi No:67 adresinde ziyaret edebilirsiniz.</p>
+        <p class="section-head__text" data-i18n="ct_sub">Operasyon ekibimize telefon, WhatsApp veya e-posta kanallarından doğrudan ulaşabilir, ofisimizi Kayseri Anbar Nakliyeciler Sitesi No:67 adresinde ziyaret edebilirsiniz.</p>
       </div>
       <ul class="contact-cards contact-cards--wide">
-        <li><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><small>Telefon</small><a data-cfg-phone href="tel:+905411086283">0541 108 62 83</a></div></li>
-        <li><span><svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></span><div><small>WhatsApp</small><a data-cfg-wa href="https://wa.me/905411086283" target="_blank" rel="noopener">0541 108 62 83</a></div></li>
-        <li><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><small>E-posta</small><a data-cfg-email href="mailto:ykttransport@yerlikayatransport.com">ykttransport@yerlikayatransport.com</a></div></li>
-        <li><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><small>Dükkan / Ofis Adresi</small><a data-cfg-dir href="https://www.google.com/maps/dir/?api=1&destination=38.7595468,35.3833666" target="_blank" rel="noopener"><span data-cfg-address>Anbar Mah. Nakliyeciler Sitesi No:67, Melikgazi / Kayseri</span></a></div></li>
+        <li><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><small data-i18n="ct_lbl_phone">Telefon</small><a data-cfg-phone href="tel:+905411086283">0541 108 62 83</a></div></li>
+        <li><span><svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></span><div><small data-i18n="ct_lbl_wa">WhatsApp</small><a data-cfg-wa href="https://wa.me/905411086283" target="_blank" rel="noopener">0541 108 62 83</a></div></li>
+        <li><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><small data-i18n="ct_lbl_email">E-posta</small><a data-cfg-email href="mailto:ykttransport@yerlikayatransport.com"><span>ykttransport@<wbr>yerlikayatransport.com</span></a></div></li>
+        <li><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><small data-i18n="ct_lbl_addr">Dükkan / Ofis Adresi</small><a data-cfg-dir href="https://www.google.com/maps/dir/?api=1&destination=38.7595468,35.3833666" target="_blank" rel="noopener"><span data-cfg-address>Anbar Mah. Nakliyeciler Sitesi No:67, Melikgazi / Kayseri</span></a></div></li>
       </ul>
     </div>
   </section>
@@ -110,12 +112,12 @@
       <div>
         <strong>YKT Transporter · Anbar Mah. Nakliyeciler Sitesi No:67, Melikgazi / Kayseri</strong>
       </div>
-      <div class="ykt-map-group ykt-map-toolbar" style="margin:0">
+      <div class="ykt-map-group ykt-map-toolbar u-m-0">
         <span class="ykt-scale-pill" data-map-scale>1 : 10.000 · Z15.5</span>
         <button type="button" data-map-layer="street" class="is-active" data-i18n="map_layer_street">Sokak</button>
         <button type="button" data-map-layer="sat" data-i18n="map_layer_sat">HD Uydu</button>
         <button type="button" data-map-layer="dark" data-i18n="map_layer_dark">Koyu</button>
-        <a class="btn btn--red btn--sm" data-cfg-dir href="https://www.google.com/maps/dir/?api=1&destination=38.7595468,35.3833666" target="_blank" rel="noopener">Yol Tarifi Al</a>
+        <a class="btn btn--red btn--sm" data-cfg-dir href="https://www.google.com/maps/dir/?api=1&destination=38.7595468,35.3833666" target="_blank" rel="noopener" data-i18n="ct_dir">Yol Tarifi Al</a>
       </div>
     </div>
     <div class="ykt-contact-leaflet" role="region" aria-label="YKT Transporter 1:10.000 konum haritası"></div>
@@ -126,12 +128,11 @@
   <div class="wrap site-footer__bottom"><p data-i18n="ft_copy">© 2026 YKT Transporter (Yerlikaya Transport). Tüm hakları saklıdır.</p><p><a href="./index.html" data-i18n="nav_home">Anasayfa</a> · <a href="./kurumsal.html" data-i18n="nav_about">Kurumsal</a> · <a href="./kvkk.html" data-i18n="ft_kvkk">KVKK</a></p></div>
 </footer>
 
-<script src="./assets/vendor/leaflet.js" defer></script>
 <script src="./js/config.js" defer></script>
 <script src="./js/wasm-engine.js" defer></script>
 <script src="./js/compat-engine.js" defer></script>
 <script src="./js/i18n.js" defer></script>
-<script src="./js/map-engine.js" defer></script>
+<script src="./js/lazy-media.js" defer></script>
 <script src="./js/app.js" defer></script>
 </body>
 </html>

@@ -1,21 +1,21 @@
-const CACHE_NAME = "ykt-transporter-v8";
+const CACHE_NAME = "ykt-transporter-v9";
 const OFFLINE_URL = "/offline.html";
 const STATIC_ASSETS = [
   OFFLINE_URL,
+  "/css/fonts.css",
   "/css/main.css",
+  "/js/theme-init.js",
   "/js/config.js",
   "/js/wasm-engine.js",
   "/js/compat-engine.js",
   "/js/i18n.js",
-  "/js/map-engine.js",
-  "/js/three-scenes.js",
+  "/js/lazy-media.js",
   "/js/app.js",
   "/wasm/ykt_logistics_core.wasm",
-  "/assets/vendor/three.min.js",
-  "/assets/vendor/GLTFLoader.js",
-  "/assets/vendor/OrbitControls.js",
-  "/assets/vendor/leaflet.js",
-  "/assets/vendor/leaflet.css",
+  "/assets/fonts/inter-latin.woff2",
+  "/assets/fonts/inter-latin-ext.woff2",
+  "/assets/fonts/plus-jakarta-sans-latin.woff2",
+  "/assets/fonts/plus-jakarta-sans-latin-ext.woff2",
   "/assets/img/logo-ykt.png",
   "/assets/img/favicon.png",
   "/manifest.webmanifest"
@@ -43,7 +43,6 @@ self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Online page navigations go straight to network (never cached); offline falls back cleanly to /offline.html
   if (event.request.mode === "navigate") {
     event.respondWith(
       fetch(event.request).catch(() => caches.match(OFFLINE_URL))

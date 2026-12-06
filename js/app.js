@@ -103,11 +103,12 @@
   /* 2. Mobil Menü & Alt Menü */
   const burger = d.querySelector(".burger");
   const nav = d.getElementById("menu");
-  const closeMenu = () => {
+  const closeMenu = (restoreFocus = false) => {
     body.classList.remove("menu-open");
     if (burger) {
       burger.setAttribute("aria-expanded", "false");
       burger.setAttribute("aria-label", "Menüyü aç");
+      if (restoreFocus) burger.focus();
     }
   };
   if (burger) {
@@ -115,9 +116,26 @@
       const open = body.classList.toggle("menu-open");
       burger.setAttribute("aria-expanded", open ? "true" : "false");
       burger.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
+      if (open && nav) {
+        const firstLink = nav.querySelector("a, button");
+        if (firstLink) firstLink.focus();
+      }
     });
   }
-  d.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+  d.addEventListener("keydown", e => {
+    if (e.key === "Escape" && body.classList.contains("menu-open")) {
+      closeMenu(true);
+      return;
+    }
+    // WCAG Focus Trap inside open mobile drawer
+    if (e.key === "Tab" && body.classList.contains("menu-open") && nav) {
+      const focusables = [burger, ...nav.querySelectorAll("a[href], button:not([disabled])")].filter(Boolean);
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && d.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && d.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
   d.addEventListener("click", e => {
     if (body.classList.contains("menu-open") && nav && !nav.contains(e.target) && burger && !burger.contains(e.target)) {
       closeMenu();
@@ -167,7 +185,7 @@
     });
   });
 
-  /* 5. Hero Slider (Temiz Tam Ekran Fotoğraf Geçişi — WebGL Çakışması Yok!) */
+  /* 5. Hero Slider + WCAG 2.2.2 Duraklat / Oynat Kontrolü */
   const hs = d.querySelector(".hs");
   if (hs) {
     const slides = [...hs.querySelectorAll(".hs__slide")];
@@ -176,7 +194,23 @@
     const intervalMs = parseInt(hs.dataset.interval, 10) || 6500;
     hs.style.setProperty("--hs-int", intervalMs + "ms");
     hs.classList.add("is-initial");
-    let idx = 0, timer;
+    let idx = 0, timer, paused = false;
+
+    const pauseBtn = hs.querySelector(".hs__pause");
+    const syncPauseBtn = () => {
+      if (!pauseBtn) return;
+      const l = window.YKT_I18N ? window.YKT_I18N.get() : "tr";
+      const pack = window.YKT_I18N && window.YKT_I18N.dict[l];
+      const lbl = paused
+        ? (pack && pack.play_slides) || "Slaytları oynat"
+        : (pack && pack.pause_slides) || "Slaytları duraklat";
+      pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+      pauseBtn.setAttribute("aria-label", lbl);
+      pauseBtn.setAttribute("title", lbl);
+      pauseBtn.innerHTML = paused
+        ? `<svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>`
+        : `<svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`;
+    };
 
     const showSlide = (n, isFirst = false) => {
       idx = (n + slides.length) % slides.length;
@@ -196,26 +230,28 @@
       void hs.offsetWidth;
       if (tabs[idx]) tabs[idx].classList.add("is-active");
       clearTimeout(timer);
-      if (!reduce) timer = setTimeout(() => showSlide(idx + 1), intervalMs);
+      if (!reduce && !paused) timer = setTimeout(() => showSlide(idx + 1), intervalMs);
     };
     tabs.forEach((t, k) => t.addEventListener("click", () => showSlide(k)));
+    if (pauseBtn) {
+      pauseBtn.addEventListener("click", () => {
+        paused = !paused;
+        hs.classList.toggle("is-paused", paused);
+        clearTimeout(timer);
+        if (!paused && !reduce) timer = setTimeout(() => showSlide(idx + 1), intervalMs);
+        syncPauseBtn();
+      });
+      window.addEventListener("ykt:lang-change", syncPauseBtn);
+      syncPauseBtn();
+    }
     d.addEventListener("visibilitychange", () => {
       if (d.hidden) clearTimeout(timer);
-      else showSlide(idx);
+      else if (!paused) showSlide(idx);
     });
     showSlide(0, true);
   }
 
-  /* 6. 1:10.000 Yüksek Detaylı Haritalar & Gerçek 3D GLB Tır Simülatörü */
-  d.querySelectorAll("[data-network-map]").forEach(el => {
-    if (window.YKT_MAP) window.YKT_MAP.initNetworkMap(el);
-  });
-  d.querySelectorAll("[data-contact-map]").forEach(el => {
-    if (window.YKT_MAP) window.YKT_MAP.initContactMap(el);
-  });
-  d.querySelectorAll("[data-optimizer-3d]").forEach(el => {
-    if (window.YKT_3D) window.YKT_3D.initTrailerOptimizer3D(el);
-  });
+  /* 6. Harita ve 3D Modüller js/lazy-media.js tarafından görünür alana yaklaşınca yüklenir */
 
   /* 7. WASM Canlı Durum Rozeti */
   if (window.YKT_WASM) {

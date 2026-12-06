@@ -167,6 +167,8 @@
       try {
         renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.18;
         renderer.outputEncoding = THREE.sRGBEncoding;
@@ -185,6 +187,15 @@
         const hemi = new THREE.HemisphereLight(0xC8D8FF, 0x10142C, 0.75);
         const keyLight = new THREE.DirectionalLight(0xFFF6EB, 1.45);
         keyLight.position.set(12, 18, 14);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.set(1024, 1024);
+        keyLight.shadow.camera.near = 2;
+        keyLight.shadow.camera.far = 45;
+        keyLight.shadow.camera.left = -10;
+        keyLight.shadow.camera.right = 10;
+        keyLight.shadow.camera.top = 10;
+        keyLight.shadow.camera.bottom = -10;
+        keyLight.shadow.bias = -0.0005;
         const rimBlue = new THREE.DirectionalLight(0x527BFF, 0.85);
         rimBlue.position.set(-14, 9, -12);
         const rimOrange = new THREE.PointLight(0xEE5A14, 1.35, 34);
@@ -197,6 +208,7 @@
           new THREE.MeshStandardMaterial({ color: 0x0B0F24, metalness: 0.25, roughness: 0.65 })
         );
         floor.rotation.x = -Math.PI / 2;
+        floor.receiveShadow = true;
         scene.add(floor);
 
         const ring = new THREE.Mesh(
@@ -235,7 +247,7 @@
 
         if (typeof THREE.GLTFLoader === "function") {
           const loader = new THREE.GLTFLoader();
-          const modelUrl = new URL("./assets/models/ykt-semi-truck.glb", document.baseURI).href;
+          const modelUrl = "/assets/models/ykt-semi-truck.glb";
           loader.load(
             modelUrl,
             gltf => {
@@ -251,6 +263,8 @@
               model.traverse(node => {
                 if (node.isMesh) {
                   applyRealisticTruckPBR(node, xrayMode);
+                  node.castShadow = true;
+                  node.receiveShadow = true;
                   truckMeshes.push(node);
                 }
               });
@@ -387,7 +401,16 @@
         statUtil.className = utilPct > 100 ? "is-overload" : (utilPct > 85 ? "is-warn" : "is-ok");
       }
       if (statEngine) {
-        statEngine.textContent = eng.isWasm ? `WebAssembly v${eng.abiVersion} · Aktif` : "JS Uyumlu";
+        const l = window.YKT_I18N ? window.YKT_I18N.get() : "tr";
+        const okW = l === "en" ? "Active" : l === "de" ? "Aktiv" : "Aktif";
+        statEngine.textContent = eng.isWasm ? `WebAssembly v${eng.abiVersion} · ${okW}` : "JS Engine";
+      }
+
+      // Visually scale 3D model proportions per selected vehicle profile
+      if (truckRoot) {
+        const scales = [[1.0, 1.0, 1.0], [1.0, 1.12, 1.04], [1.0, 1.06, 0.96], [0.84, 0.78, 0.56]];
+        const sc = scales[typeIdx] || scales[0];
+        truckRoot.scale.set(sc[0], sc[1], sc[2]);
       }
 
       if (palletGroup && hasThree()) {

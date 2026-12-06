@@ -15,9 +15,6 @@
 <link rel="alternate" hreflang="en" href="https://ykttransport.vercel.app/?lang=en">
 <link rel="alternate" hreflang="de" href="https://ykttransport.vercel.app/?lang=de">
 <link rel="alternate" hreflang="x-default" href="https://ykttransport.vercel.app/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <title>Kayseri Lojistik &amp; Uluslararası Taşımacılık | YKT Transporter (Yerlikaya Transport)</title>
 <meta name="description" content="YKT Transporter (Yerlikaya Transport); Kayseri Anbar Nakliyeciler Sitesi No:67 merkezli karayolu, denizyolu ve proje taşımacılığı hizmetleri sunar.">
 <meta name="robots" content="index, follow">
@@ -79,11 +76,11 @@
   ]
 }
 </script>
-<script>document.documentElement.classList.add('js');try{var u=new URLSearchParams(location.search).get('theme'),t=u||localStorage.getItem('ykt_theme');if(t==='dark'){document.documentElement.dataset.theme='dark';if(u)localStorage.setItem('ykt_theme','dark')}else if(u==='light'){localStorage.setItem('ykt_theme','light')}}catch(e){}</script>
-<link rel="stylesheet" href="./assets/vendor/leaflet.css">
+<script src="/js/theme-init.js"></script>
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="./css/main.css">
 </head>
-<body class="home has-hero">
+<body class="home has-hero" data-page-key="home">
 <noscript><div class="noscript-bar">İnteraktif 3D tır ve 1:10.000 harita için JavaScript gereklidir. Doğrudan iletişim: 0541 108 62 83 · ykttransport@yerlikayatransport.com</div></noscript>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 
@@ -206,6 +203,7 @@
         <button class="hs__tab" type="button" role="tab" aria-controls="hs-1" aria-selected="false"><span class="hs__no">02</span><span class="hs__label" data-i18n="tab_1">Genel Merkez</span><span class="hs__bar"><i></i></span></button>
         <button class="hs__tab" type="button" role="tab" aria-controls="hs-2" aria-selected="false"><span class="hs__no">03</span><span class="hs__label" data-i18n="tab_2">Avrupa Ağı</span><span class="hs__bar"><i></i></span></button>
         <button class="hs__tab" type="button" role="tab" aria-controls="hs-3" aria-selected="false"><span class="hs__no">04</span><span class="hs__label" data-i18n="tab_3">Denizyolu &amp; Proje</span><span class="hs__bar"><i></i></span></button>
+        <button class="hs__pause" type="button" aria-pressed="false" aria-label="Slaytları duraklat"></button>
       </div>
     </div>
   </div>
@@ -316,22 +314,22 @@
       <a class="btn btn--red" href="./kurumsal.html"><span data-i18n="cta_know_us">Bizi Tanıyın</span> <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="why__cards">
-      <article class="why-card reveal" style="--d:0">
+      <article class="why-card reveal d-0">
         <span class="why-card__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
         <h3 data-i18n="why_1_t">Anlık GPS Takibi</h3>
         <p data-i18n="why_1_p">Uydu takipli araçlarımızla yükünüzün konumunu ve tahmini varış saatini her an şeffaf biçimde paylaşıyoruz.</p>
       </article>
-      <article class="why-card reveal" style="--d:1">
+      <article class="why-card reveal d-1">
         <span class="why-card__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
         <h3 data-i18n="why_2_t">Hasarsız Teslimat</h3>
         <p data-i18n="why_2_p">Bakımlı araçlar, standartlara uygun yük sabitleme ve deneyimli sürücülerle yükleriniz kapıdan kapıya güvende.</p>
       </article>
-      <article class="why-card reveal" style="--d:2">
+      <article class="why-card reveal d-2">
         <span class="why-card__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l8-8"/></svg></span>
         <h3 data-i18n="why_3_t">Çevreci &amp; Verimli Rota</h3>
         <p data-i18n="why_3_p">WebAssembly destekli yük ve güzergâh optimizasyonuyla yakıt tasarrufu ve daha düşük karbon salımı sağlıyoruz.</p>
       </article>
-      <article class="why-card reveal" style="--d:3">
+      <article class="why-card reveal d-3">
         <span class="why-card__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
         <h3 data-i18n="why_4_t">7/24 Ulaşılabilir Ekip</h3>
         <p data-i18n="why_4_p">Çağrı merkezi değil, doğrudan sevkiyatınızı yöneten Kayseri operasyon ekibimize 0541 108 62 83 üzerinden ulaşabilirsiniz.</p>
@@ -348,25 +346,25 @@
       <h2 class="h2" data-i18n-html="process_h2">4 adımda <span class="text-red">sorunsuz</span> taşımacılık</h2>
     </div>
     <ol class="steps">
-      <li class="step reveal" style="--d:0">
+      <li class="step reveal d-0">
         <span class="step__no">1</span>
         <span class="step__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span>
         <h3 data-i18n="step_1_t">İhtiyaç &amp; Analiz</h3>
         <p data-i18n="step_1_p">Yükünüzün türünü, hacmini ve varış noktasını Kayseri operasyon ekibimizle birlikte değerlendirelim.</p>
       </li>
-      <li class="step reveal" style="--d:1">
+      <li class="step reveal d-1">
         <span class="step__no">2</span>
         <span class="step__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg></span>
         <h3 data-i18n="step_2_t">Rota Planlama</h3>
         <p data-i18n="step_2_p">En uygun taşıma modunu, 3D yük yerleşimini ve güzergâh takvimini birlikte netleştirelim.</p>
       </li>
-      <li class="step reveal" style="--d:2">
+      <li class="step reveal d-2">
         <span class="step__no">3</span>
         <span class="step__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3.5V16h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></span>
         <h3 data-i18n="step_3_t">Güvenli Taşıma</h3>
         <p data-i18n="step_3_p">Yükünüz GPS takipli YKT Transporter araçlarıyla yola çıkar, süreç boyunca düzenli bilgilendirilirsiniz.</p>
       </li>
-      <li class="step reveal" style="--d:3">
+      <li class="step reveal d-3">
         <span class="step__no">4</span>
         <span class="step__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
         <h3 data-i18n="step_4_t">Zamanında Teslim</h3>
@@ -444,13 +442,13 @@
       <p class="section-head__text" data-i18n="sec_sub">Her sektörün yükü, ambalajı ve teslim beklentisi farklıdır. Operasyonlarımızı işinizin doğasına göre planlıyoruz.</p>
     </div>
     <div class="sector-row">
-      <figure class="sector reveal"><img src="./assets/img/sector-eticaret.jpg" alt="E-Ticaret sektörü lojistik çözümleri" loading="lazy"><figcaption data-i18n="sec_1">E-Ticaret</figcaption></figure>
-      <figure class="sector reveal"><img src="./assets/img/sector-tekstil.jpg" alt="Tekstil sektörü lojistik çözümleri" loading="lazy"><figcaption data-i18n="sec_2">Tekstil</figcaption></figure>
-      <figure class="sector reveal"><img src="./assets/img/svc-proje.jpg" alt="Otomotiv sektörü lojistik çözümleri" loading="lazy"><figcaption data-i18n="sec_3">Otomotiv</figcaption></figure>
-      <figure class="sector reveal"><img src="./assets/img/svc-karayolu.jpg" alt="Perakende sektörü lojistik çözümleri" loading="lazy"><figcaption data-i18n="sec_4">Perakende</figcaption></figure>
-      <figure class="sector reveal"><img src="./assets/img/svc-denizyolu.jpg" alt="Kozmetik sektörü lojistik çözümleri" loading="lazy"><figcaption data-i18n="sec_5">Kozmetik</figcaption></figure>
-      <figure class="sector reveal"><img src="./assets/img/sector-elektronik.jpg" alt="Elektronik sektörü lojistik çözümleri" loading="lazy"><figcaption data-i18n="sec_6">Elektronik</figcaption></figure>
-      <figure class="sector reveal"><img src="./assets/img/svc-ticaret.jpg" alt="Sağlık sektörü lojistik çözümleri" loading="lazy"><figcaption data-i18n="sec_7">Sağlık</figcaption></figure>
+      <figure class="sector reveal"><img src="./assets/img/sector-eticaret.jpg" width="720" height="964" alt="E-Ticaret sektörü lojistik çözümleri" loading="lazy"><figcaption data-i18n="sec_1">E-Ticaret</figcaption></figure>
+      <figure class="sector reveal"><img src="./assets/img/sector-tekstil.jpg" width="720" height="964" alt="Tekstil sektörü lojistik çözümleri" loading="lazy"><figcaption data-i18n="sec_2">Tekstil</figcaption></figure>
+      <figure class="sector reveal"><img src="./assets/img/svc-proje.jpg" width="1200" height="805" alt="Otomotiv sektörü lojistik çözümleri" loading="lazy"><figcaption data-i18n="sec_3">Otomotiv</figcaption></figure>
+      <figure class="sector reveal"><img src="./assets/img/svc-karayolu.jpg" width="1376" height="768" alt="Perakende sektörü lojistik çözümleri" loading="lazy"><figcaption data-i18n="sec_4">Perakende</figcaption></figure>
+      <figure class="sector reveal"><img src="./assets/img/svc-denizyolu.jpg" width="1264" height="848" alt="Kozmetik sektörü lojistik çözümleri" loading="lazy"><figcaption data-i18n="sec_5">Kozmetik</figcaption></figure>
+      <figure class="sector reveal"><img src="./assets/img/sector-elektronik.jpg" width="720" height="964" alt="Elektronik sektörü lojistik çözümleri" loading="lazy"><figcaption data-i18n="sec_6">Elektronik</figcaption></figure>
+      <figure class="sector reveal"><img src="./assets/img/svc-ticaret.jpg" width="1200" height="805" alt="Sağlık sektörü lojistik çözümleri" loading="lazy"><figcaption data-i18n="sec_7">Sağlık</figcaption></figure>
     </div>
   </div>
 </section>
@@ -486,15 +484,15 @@
       <div class="opt3d__controls">
         <div>
           <h3 data-i18n="sim_h3">3D Treyler &amp; Palet Optimizasyonu</h3>
-          <p style="color:#BFC1DA;font-size:14.5px;margin-top:6px" data-i18n="sim_p">Gövdeyi 360° döndürün, X-Ray moduna geçerek treyler içi palet yerleşimini görün.</p>
+          <p class="opt3d__lead" data-i18n="sim_p">Gövdeyi 360° döndürün, X-Ray moduna geçerek treyler içi palet yerleşimini görün.</p>
         </div>
         <label class="field">
           <span data-i18n="sim_veh_lbl">Araç / Ekipman Tipi</span>
           <select data-opt-type>
-            <option value="0">Standart Tenteli Treyler (13.6m · 33 Palet)</option>
-            <option value="1">Mega Treyler Çift Kat (13.6m · 66 Palet)</option>
-            <option value="2">40ft HC Denizyolu Konteyneri (48 Palet)</option>
-            <option value="3">YKT Ekspres Panelvan (6 Palet)</option>
+            <option value="0" data-i18n="veh_0">Standart Tenteli Treyler (13.6m · 33 Palet)</option>
+            <option value="1" data-i18n="veh_1">Mega Treyler Çift Kat (13.6m · 66 Palet)</option>
+            <option value="2" data-i18n="veh_2">40ft HC Denizyolu Konteyneri (48 Palet)</option>
+            <option value="3" data-i18n="veh_3">YKT Ekspres Panelvan (6 Palet)</option>
           </select>
         </label>
         <label class="field">
@@ -530,11 +528,11 @@
       <a class="btn btn--outline" href="./filomuz.html"><span data-i18n="cta_all_gallery">Tüm Galeri</span> <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="fleet__grid">
-      <figure class="fleet__item reveal"><img src="./assets/img/about-fleet.jpg" alt="YKT Transporter çekici filosu" loading="lazy"></figure>
-      <figure class="fleet__item reveal"><img src="./assets/img/svc-karayolu.jpg" alt="YKT Transporter tırı Avrupa otoyolunda" loading="lazy"></figure>
-      <figure class="fleet__item reveal"><img src="./assets/img/about-hq.jpg" alt="YKT Transporter Kayseri operasyon merkezi" loading="lazy"></figure>
-      <figure class="fleet__item reveal"><img src="./assets/img/svc-denizyolu.jpg" alt="YKT Transporter denizyolu konteyner operasyonu" loading="lazy"></figure>
-      <figure class="fleet__item reveal"><img src="./assets/img/svc-proje.jpg" alt="YKT Transporter proje ve ağır yük taşımacılığı" loading="lazy"></figure>
+      <figure class="fleet__item reveal"><img src="./assets/img/about-fleet.jpg" width="896" height="1200" alt="YKT Transporter çekici filosu" loading="lazy"></figure>
+      <figure class="fleet__item reveal"><img src="./assets/img/svc-karayolu.jpg" width="1376" height="768" alt="YKT Transporter tırı Avrupa otoyolunda" loading="lazy"></figure>
+      <figure class="fleet__item reveal"><img src="./assets/img/about-hq.jpg" width="1200" height="896" alt="YKT Transporter Kayseri operasyon merkezi" loading="lazy"></figure>
+      <figure class="fleet__item reveal"><img src="./assets/img/svc-denizyolu.jpg" width="1264" height="848" alt="YKT Transporter denizyolu konteyner operasyonu" loading="lazy"></figure>
+      <figure class="fleet__item reveal"><img src="./assets/img/svc-proje.jpg" width="1200" height="805" alt="YKT Transporter proje ve ağır yük taşımacılığı" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -570,30 +568,30 @@
     </div>
     <div class="cards">
       <article class="card reveal">
-        <a class="card__media" href="./blog.html"><img src="./assets/img/svc-karayolu.jpg" alt="Parsiyel Taşımacılık Rehberi" loading="lazy"></a>
+        <a class="card__media" href="./blog/parsiyel-tasimacilik.html"><img src="./assets/img/svc-karayolu.jpg" width="1376" height="768" alt="Parsiyel Taşımacılık Rehberi" loading="lazy"></a>
         <div class="card__body">
           <p class="card__meta"><span class="chip" data-i18n="blog_chip">Lojistik Rehberi</span><time datetime="2026-11-10">10 Kasım 2026</time><span>· 7 dk</span></p>
-          <h3 class="card__title"><a href="./blog.html" data-i18n="b1_t">Parsiyel Taşımacılık Nedir? Komple Tırdan Farkı ve Avantajları</a></h3>
+          <h3 class="card__title"><a href="./blog/parsiyel-tasimacilik.html" data-i18n="b1_t">Parsiyel Taşımacılık Nedir? Komple Tırdan Farkı ve Avantajları</a></h3>
           <p class="card__excerpt" data-i18n="b1_p">Bir tırı dolduramayan yükleriniz için en ekonomik yol: parsiyel (LTL) taşımacılık ve yükleme optimizasyonu.</p>
-          <a class="link-arrow" href="./blog.html"><span data-i18n="cta_read_more">Devamını oku</span> <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="link-arrow" href="./blog/parsiyel-tasimacilik.html"><span data-i18n="cta_read_more">Devamını oku</span> <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </article>
       <article class="card reveal">
-        <a class="card__media" href="./blog.html"><img src="./assets/img/svc-denizyolu.jpg" alt="FCL ve LCL Konteyner Rehberi" loading="lazy"></a>
+        <a class="card__media" href="./blog/denizyolu-fcl-lcl.html"><img src="./assets/img/svc-denizyolu.jpg" width="1264" height="848" alt="FCL ve LCL Konteyner Rehberi" loading="lazy"></a>
         <div class="card__body">
           <p class="card__meta"><span class="chip" data-i18n="blog_chip">Lojistik Rehberi</span><time datetime="2026-10-28">28 Ekim 2026</time><span>· 6 dk</span></p>
-          <h3 class="card__title"><a href="./blog.html" data-i18n="b2_t">Denizyolu Konteyner Taşımacılığında FCL ve LCL Farkları</a></h3>
+          <h3 class="card__title"><a href="./blog/denizyolu-fcl-lcl.html" data-i18n="b2_t">Denizyolu Konteyner Taşımacılığında FCL ve LCL Farkları</a></h3>
           <p class="card__excerpt" data-i18n="b2_p">İhracat ve ithalat yüklerinizde tam konteyner (FCL) ile parsiyel konteyner (LCL) seçiminde dikkat edilmesi gerekenler.</p>
-          <a class="link-arrow" href="./blog.html"><span data-i18n="cta_read_more">Devamını oku</span> <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="link-arrow" href="./blog/denizyolu-fcl-lcl.html"><span data-i18n="cta_read_more">Devamını oku</span> <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </article>
       <article class="card reveal">
-        <a class="card__media" href="./blog.html"><img src="./assets/img/svc-ticaret.jpg" alt="Incoterms 2026 Teslim Şekilleri" loading="lazy"></a>
+        <a class="card__media" href="./blog/incoterms-rehberi.html"><img src="./assets/img/svc-ticaret.jpg" width="1200" height="805" alt="Incoterms 2026 Teslim Şekilleri" loading="lazy"></a>
         <div class="card__body">
           <p class="card__meta"><span class="chip" data-i18n="blog_chip">Lojistik Rehberi</span><time datetime="2026-10-14">14 Ekim 2026</time><span>· 7 dk</span></p>
-          <h3 class="card__title"><a href="./blog.html" data-i18n="b3_t">Incoterms Teslim Şekilleri: 11 Kuralın Pratik Rehberi</a></h3>
+          <h3 class="card__title"><a href="./blog/incoterms-rehberi.html" data-i18n="b3_t">Incoterms Teslim Şekilleri: 11 Kuralın Pratik Rehberi</a></h3>
           <p class="card__excerpt" data-i18n="b3_p">EXW'den DAP'ye tüm Incoterms kurallarını, risk ve masraf paylaşımını ihracatçılar için net örneklerle özetledik.</p>
-          <a class="link-arrow" href="./blog.html"><span data-i18n="cta_read_more">Devamını oku</span> <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="link-arrow" href="./blog/incoterms-rehberi.html"><span data-i18n="cta_read_more">Devamını oku</span> <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </article>
     </div>
@@ -611,23 +609,23 @@
     </div>
     <div class="faq__list">
       <details class="faq__item reveal" open>
-        <summary><span data-i18n="faq_q1" style="all:unset">Hangi ülkelere uluslararası taşımacılık yapıyorsunuz?</span><span aria-hidden="true"></span></summary>
+        <summary><span class="faq__q" data-i18n="faq_q1">Hangi ülkelere uluslararası taşımacılık yapıyorsunuz?</span><span aria-hidden="true"></span></summary>
         <p data-i18n="faq_a1">Başta Almanya, İtalya, Polonya, Avusturya ve Hollanda olmak üzere Avrupa'nın büyük bölümüne; Bulgaristan, Romanya, Sırbistan gibi Balkan ülkelerine ve Azerbaycan, Gürcistan, Kazakistan hatlarına düzenli taşıma yapıyoruz.</p>
       </details>
       <details class="faq__item reveal">
-        <summary><span data-i18n="faq_q2" style="all:unset">Parsiyel (kısmi) ve komple yük taşıyor musunuz?</span><span aria-hidden="true"></span></summary>
+        <summary><span class="faq__q" data-i18n="faq_q2">Parsiyel (kısmi) ve komple yük taşıyor musunuz?</span><span aria-hidden="true"></span></summary>
         <p data-i18n="faq_a2">Evet. Komple tır (FTL) yüklerinin yanı sıra parsiyel (LTL) grupaj ve acil ekspres gönderileriniz için esnek çözümler sunuyoruz.</p>
       </details>
       <details class="faq__item reveal">
-        <summary><span data-i18n="faq_q3" style="all:unset">Denizyolu konteyner taşımacılığı yapıyor musunuz?</span><span aria-hidden="true"></span></summary>
+        <summary><span class="faq__q" data-i18n="faq_q3">Denizyolu konteyner taşımacılığı yapıyor musunuz?</span><span aria-hidden="true"></span></summary>
         <p data-i18n="faq_a3">Evet. Mersin, İzmir ve Marmara limanları üzerinden FCL (tam konteyner) ve LCL (parsiyel konteyner) denizyolu taşımacılığı hizmeti sunuyoruz.</p>
       </details>
       <details class="faq__item reveal">
-        <summary><span data-i18n="faq_q4" style="all:unset">Yükümü taşıma sırasında takip edebilir miyim?</span><span aria-hidden="true"></span></summary>
+        <summary><span class="faq__q" data-i18n="faq_q4">Yükümü taşıma sırasında takip edebilir miyim?</span><span aria-hidden="true"></span></summary>
         <p data-i18n="faq_a4">Araçlarımız uydu (GPS) takip sistemiyle izlenir. 0541 108 62 83 numaralı telefon ve WhatsApp hattımızdan yükünüzün güncel durumunu anlık öğrenebilirsiniz.</p>
       </details>
       <details class="faq__item reveal">
-        <summary><span data-i18n="faq_q5" style="all:unset">Merkez ofisiniz nerede ve nasıl ulaşabilirim?</span><span aria-hidden="true"></span></summary>
+        <summary><span class="faq__q" data-i18n="faq_q5">Merkez ofisiniz nerede ve nasıl ulaşabilirim?</span><span aria-hidden="true"></span></summary>
         <p data-i18n="faq_a5">Merkezimiz Anbar Mah. Nakliyeciler Sitesi No:67, Melikgazi / Kayseri adresinde yer almaktadır. 0541 108 62 83 numaralı telefon ve WhatsApp hattımızdan ya da ykttransport@yerlikayatransport.com adresinden doğrudan ulaşabilirsiniz.</p>
       </details>
     </div>
@@ -705,16 +703,11 @@
   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 6l6 6-6 6"/></svg>
 </a>
 
-<script src="./assets/vendor/three.min.js" defer></script>
-<script src="./assets/vendor/GLTFLoader.js" defer></script>
-<script src="./assets/vendor/OrbitControls.js" defer></script>
-<script src="./assets/vendor/leaflet.js" defer></script>
 <script src="./js/config.js" defer></script>
 <script src="./js/wasm-engine.js" defer></script>
 <script src="./js/compat-engine.js" defer></script>
 <script src="./js/i18n.js" defer></script>
-<script src="./js/map-engine.js" defer></script>
-<script src="./js/three-scenes.js" defer></script>
+<script src="./js/lazy-media.js" defer></script>
 <script src="./js/app.js" defer></script>
 </body>
 </html>
