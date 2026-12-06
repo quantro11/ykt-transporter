@@ -1,0 +1,4 @@
+Contact: mailto:ykttransport@yerlikayatransport.com
+Preferred-Languages: tr, en, de
+Canonical: https://ykttransport.vercel.app/.well-known/security.txt
+Expires: 2028-12-31T23:59:59.000Z

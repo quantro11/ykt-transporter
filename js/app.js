@@ -313,4 +313,64 @@
       dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
     }
   }
+
+  /* 13. İletişim Kartlarında Tek Tıkla Kopyala + Toast Bildirimi */
+  (() => {
+    const cards = d.querySelectorAll(".contact-cards li");
+    if (!cards.length || !navigator.clipboard) return;
+    let toast = d.querySelector(".ykt-toast");
+    if (!toast) {
+      toast = d.createElement("div");
+      toast.className = "ykt-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      body.appendChild(toast);
+    }
+    let toastTimer = null;
+    const tStr = (k, fb) => {
+      const l = window.YKT_I18N ? window.YKT_I18N.get() : "tr";
+      return (window.YKT_I18N && window.YKT_I18N.dict[l] && window.YKT_I18N.dict[l][k]) || fb;
+    };
+    const showToast = msg => {
+      toast.textContent = msg;
+      toast.classList.add("is-show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("is-show"), 2200);
+    };
+    cards.forEach(li => {
+      const link = li.querySelector("a");
+      const wrap = li.querySelector("div");
+      if (!link || !wrap || wrap.querySelector(".copy-btn")) return;
+      const val = link.textContent.trim();
+      const btn = d.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.setAttribute("data-i18n", "copy_btn");
+      btn.textContent = tStr("copy_btn", "Kopyala");
+      btn.addEventListener("click", () => {
+        navigator.clipboard.writeText(val)
+          .then(() => showToast(`${tStr("copied_msg", "Panoya kopyalandı")}: ${val}`))
+          .catch(() => {});
+      });
+      wrap.appendChild(btn);
+    });
+  })();
+
+  /* 14. Şeffaf KVKK / Takipsiz Gizlilik Bilgi Şeridi */
+  (() => {
+    const KEY = "ykt_privacy_ack_v1";
+    try { if (localStorage.getItem(KEY) === "1") return; } catch (_) {}
+    const bar = d.createElement("aside");
+    bar.className = "privacy-bar";
+    bar.setAttribute("aria-label", "Gizlilik bildirimi");
+    bar.innerHTML = `
+      <span><span data-i18n="priv_msg">Bu site reklam veya takip çerezi kullanmaz; yalnızca dil ve tema tercihinizi tarayıcınızda saklar.</span> <a href="/kvkk.html" data-i18n="ft_kvkk">KVKK</a></span>
+      <button type="button" data-i18n="priv_ok">Anladım</button>`;
+    bar.querySelector("button").addEventListener("click", () => {
+      try { localStorage.setItem(KEY, "1"); } catch (_) {}
+      bar.remove();
+    });
+    body.appendChild(bar);
+    if (window.YKT_I18N) window.YKT_I18N.set(window.YKT_I18N.get());
+  })();
 })();

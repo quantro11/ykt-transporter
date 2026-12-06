@@ -1,0 +1,11 @@
+/* TEAM */
+Brand: YKT Transporter (Yerlikaya Transport)
+Location: Anbar Mah. Nakliyeciler Sitesi No:67, Melikgazi / Kayseri, Turkey
+Contact: ykttransport@yerlikayatransport.com
+Phone: +90 541 108 62 83
+
+/* TECHNOLOGY */
+Standards: HTML5, CSS3, ES2022, WebAssembly 1.0, WebGL (Three.js + GLTF 2.0), Leaflet 1.9, PWA, Schema.org JSON-LD, Open Graph
+Languages: Turkish (TR), English (EN), German (DE)
+Themes: Light Mode & Dark Mode
+Hosting: Vercel (https://ykttransport.vercel.app)

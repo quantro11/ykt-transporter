@@ -157,7 +157,18 @@
       ft_corporate: "Kurumsal",
       ft_contact: "İletişim",
       ft_kvkk: "KVKK Aydınlatma Metni",
-      ft_copy: "© 2026 YKT Transporter (Yerlikaya Transport). Tüm hakları saklıdır."
+      ft_copy: "© 2026 YKT Transporter (Yerlikaya Transport). Tüm hakları saklıdır.",
+      err404_eyebrow: "Rota Bulunamadı",
+      err404_title: "Aradığınız sayfa mevcut değil veya taşınmış.",
+      err404_desc: "YKT Transporter (Yerlikaya Transport) kurumsal sayfalarına aşağıdaki bağlantılardan doğrudan ulaşabilirsiniz.",
+      err404_home: "Anasayfaya Dön",
+      err404_l1: "Hakkımızda & değerlerimiz",
+      err404_l2: "Karayolu, denizyolu & proje",
+      err404_l3: "3D GLB tır & galeri",
+      priv_msg: "Bu site reklam veya takip çerezi kullanmaz; yalnızca dil ve tema tercihinizi tarayıcınızda saklar.",
+      priv_ok: "Anladım",
+      copy_btn: "Kopyala",
+      copied_msg: "Panoya kopyalandı"
     },
     en: {
       topbar_tag: "Delivering safely from Kayseri across Turkey, Europe & worldwide",
@@ -299,7 +310,18 @@
       ft_corporate: "Corporate",
       ft_contact: "Contact",
       ft_kvkk: "Privacy & KVKK Notice",
-      ft_copy: "© 2026 YKT Transporter (Yerlikaya Transport). All rights reserved."
+      ft_copy: "© 2026 YKT Transporter (Yerlikaya Transport). All rights reserved.",
+      err404_eyebrow: "Route Not Found",
+      err404_title: "The page you requested does not exist or has moved.",
+      err404_desc: "Explore YKT Transporter (Yerlikaya Transport) corporate pages directly via the links below.",
+      err404_home: "Back to Home",
+      err404_l1: "About us & values",
+      err404_l2: "Road, sea & project cargo",
+      err404_l3: "3D GLB truck & gallery",
+      priv_msg: "This site uses zero tracking or ad cookies — it only stores your language & theme choice locally.",
+      priv_ok: "Got it",
+      copy_btn: "Copy",
+      copied_msg: "Copied to clipboard"
     },
     de: {
       topbar_tag: "Sicher von Kayseri in die Türkei, nach Europa und weltweit",
@@ -441,7 +463,18 @@
       ft_corporate: "Unternehmen",
       ft_contact: "Kontakt",
       ft_kvkk: "Datenschutz (KVKK)",
-      ft_copy: "© 2026 YKT Transporter (Yerlikaya Transport). Alle Rechte vorbehalten."
+      ft_copy: "© 2026 YKT Transporter (Yerlikaya Transport). Alle Rechte vorbehalten.",
+      err404_eyebrow: "Route nicht gefunden",
+      err404_title: "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+      err404_desc: "Über die folgenden Links gelangen Sie direkt zu allen Unternehmensseiten von YKT Transporter.",
+      err404_home: "Zur Startseite",
+      err404_l1: "Über uns & Werte",
+      err404_l2: "Straße, See & Projekt",
+      err404_l3: "3D GLB LKW & Galerie",
+      priv_msg: "Diese Website verwendet keine Tracking-Cookies — nur Ihre Sprach- und Theme-Wahl wird lokal gespeichert.",
+      priv_ok: "Verstanden",
+      copy_btn: "Kopieren",
+      copied_msg: "In die Zwischenablage kopiert"
     }
   };
 

@@ -1,22 +1,24 @@
-const CACHE_NAME = "ykt-transporter-v6";
+const CACHE_NAME = "ykt-transporter-v7";
+const OFFLINE_URL = "/offline.html";
 const STATIC_ASSETS = [
-  "./css/main.css",
-  "./js/config.js",
-  "./js/wasm-engine.js",
-  "./js/compat-engine.js",
-  "./js/i18n.js",
-  "./js/map-engine.js",
-  "./js/three-scenes.js",
-  "./js/app.js",
-  "./wasm/ykt_logistics_core.wasm",
-  "./assets/vendor/three.min.js",
-  "./assets/vendor/GLTFLoader.js",
-  "./assets/vendor/OrbitControls.js",
-  "./assets/vendor/leaflet.js",
-  "./assets/vendor/leaflet.css",
-  "./assets/img/logo-ykt.png",
-  "./assets/img/favicon.png",
-  "./manifest.webmanifest"
+  OFFLINE_URL,
+  "/css/main.css",
+  "/js/config.js",
+  "/js/wasm-engine.js",
+  "/js/compat-engine.js",
+  "/js/i18n.js",
+  "/js/map-engine.js",
+  "/js/three-scenes.js",
+  "/js/app.js",
+  "/wasm/ykt_logistics_core.wasm",
+  "/assets/vendor/three.min.js",
+  "/assets/vendor/GLTFLoader.js",
+  "/assets/vendor/OrbitControls.js",
+  "/assets/vendor/leaflet.js",
+  "/assets/vendor/leaflet.css",
+  "/assets/img/logo-ykt.png",
+  "/assets/img/favicon.png",
+  "/manifest.webmanifest"
 ];
 
 self.addEventListener("install", event => {
@@ -37,11 +39,18 @@ self.addEventListener("activate", event => {
 });
 
 self.addEventListener("fetch", event => {
-  // Never intercept page navigations so HTML subpages & redirects always work natively
-  if (event.request.mode === "navigate") return;
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Online page navigations go straight to network (never cached); offline falls back cleanly to /offline.html
+  if (event.request.mode === "navigate") {
+    event.respondWith(
+      fetch(event.request).catch(() => caches.match(OFFLINE_URL))
+    );
+    return;
+  }
+
   if (url.pathname.endsWith(".html") || url.pathname === "/") return;
 
   event.respondWith(

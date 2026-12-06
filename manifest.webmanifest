@@ -1,21 +1,23 @@
 {
-  "name": "YKT Transporter — Yerlikaya Transport",
+  "name": "YKT Transporter · Yerlikaya Transport",
   "short_name": "YKT Transport",
-  "description": "Kayseri Anbar Nakliyeciler Sitesi No:67 merkezli karayolu, denizyolu ve proje taşımacılığı çözümleri.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "description": "Kayseri Anbar Nakliyeciler Sitesi No:67 merkezli karayolu, denizyolu ve proje taşımacılığı.",
+  "lang": "tr",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0D0B2B",
+  "background_color": "#0B0D1D",
   "theme_color": "#16134A",
-  "lang": "tr",
-  "categories": ["business", "logistics", "navigation"],
+  "categories": ["business", "logistics", "transportation"],
   "icons": [
-    {
-      "src": "./assets/img/favicon.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "/assets/img/favicon.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Lojistik Çözümler", "short_name": "Çözümler", "url": "/cozumler.html" },
+    { "name": "Filomuz & 3D Tır", "short_name": "Filomuz", "url": "/filomuz.html" },
+    { "name": "İletişim & Harita", "short_name": "İletişim", "url": "/iletisim.html" }
   ]
 }

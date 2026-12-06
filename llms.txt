@@ -1,0 +1,27 @@
+# YKT Transporter (Yerlikaya Transport)
+
+> Kayseri merkezli yurt içi ve uluslararası karayolu, denizyolu ve proje taşımacılığı kurumsal web sitesi.
+
+## Kurumsal Bilgiler
+- **Marka:** YKT Transporter (Yerlikaya Transport)
+- **Web Sitesi:** https://ykttransport.vercel.app/
+- **Adres:** Anbar Mah. Nakliyeciler Sitesi No:67, Melikgazi / Kayseri, Türkiye
+- **Konum (GPS):** 38.7595468, 35.3833666
+- **Telefon & WhatsApp:** +90 541 108 62 83 (0541 108 62 83)
+- **E-posta:** ykttransport@yerlikayatransport.com
+- **Diller:** Türkçe (TR), English (EN), Deutsch (DE)
+
+## Hizmet Alanları
+- **Karayolu Taşımacılığı:** Türkiye'nin 81 ili, Balkanlar, Avrupa ve Avrasya hatlarına komple (FTL), parsiyel (LTL) ve ekspres taşımacılık.
+- **Denizyolu Taşımacılığı:** Mersin, İzmir ve Marmara liman bağlantılı FCL / LCL uluslararası konteyner taşımacılığı.
+- **Proje Taşımacılığı:** Ağır ve gabari dışı sanayi ekipmanları için özel lowbed ve güzergâh planlaması.
+- **Uluslararası Ticaret:** İhracat/ithalat süreçlerinde lojistik rota ve tedarik koordinasyonu.
+
+## Sayfalar
+- [Anasayfa](https://ykttransport.vercel.app/): Kurumsal tanıtım, 1:10.000 detaylı Kayseri ve Avrupa ağı haritası, 3D GLB tır & WebAssembly yükleme inceleyici.
+- [Kurumsal](https://ykttransport.vercel.app/kurumsal): Hakkımızda, ilkelerimiz, misyonumuz ve vizyonumuz.
+- [Lojistik Çözümler](https://ykttransport.vercel.app/cozumler): Karayolu, denizyolu, proje taşımacılığı ve uluslararası ticaret detayları.
+- [Filomuz](https://ykttransport.vercel.app/filomuz): 3D GLB çekici-treyler görselleştirici ve fotoğraf galerisi.
+- [Blog](https://ykttransport.vercel.app/blog): Taşımacılık rehberleri ve YKT Transporter haberleri.
+- [İletişim](https://ykttransport.vercel.app/iletisim): Telefon, WhatsApp, e-posta, adres ve 1:10.000 ölçekli harita.
+- [KVKK](https://ykttransport.vercel.app/kvkk): 6698 sayılı kanun kapsamında aydınlatma metni.
