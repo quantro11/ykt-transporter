@@ -1,53 +1,57 @@
-# YKT Transporter (Yerlikaya Transport) — 3D WebGL & WebAssembly Lojistik Platformu
+# YKT Transporter (Yerlikaya Transport) — 3D WebGL, WebAssembly & 1:10.000 Harita Lojistik Platformu
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fquantro11%2Fykt-transporter&project-name=ykt-transporter&repository-name=ykt-transporter)
 
-**YKT Transporter (Yerlikaya Transport)** için Kayseri merkezli uluslararası lojistik tasarım ve işlev mimarisi temel alınarak geliştirilmiş; **Three.js (WebGL)**, gerçek derlenmiş **WebAssembly 1.0 (`.wasm`)** ve **Evrensel Cihaz & Araç İçi Uyumluluk Motoru** ile donatılmış yeni nesil web platformu.
+**YKT Transporter (Yerlikaya Transport)** (Anbar Mah. Nakliyeciler Sitesi No:67, Melikgazi / Kayseri) için geliştirilmiş; **Three.js (WebGL + gerçek `.glb` 3D çekici-treyler modeli)**, derlenmiş **WebAssembly 1.0 (`.wasm`)**, **1:10.000 ölçekli yüksek detaylı harita** ve tam kapsamlı **TR / EN / DE** çoklu dil desteğine sahip modern taşımacılık web platformu.
 
 ---
 
-## Öne Çıkan Özellikler
+## Kurumsal & Hizmet Kapsamı
 
-### 1. Three.js 3D WebGL Sahneleri (`js/three-scenes.js`)
-- **5 Slayt Senkronize 3D Hero Sahnesi:** Karayolu, Genel Merkez, Avrupa Ağı, Depolama ve Yeni Filo slaytlarıyla senkronize hareket eden 3D **YKT Transporter** çekici & treyler, otoyol ışık akışı, lojistik üssü ve yörüngesel rota kubbesi.
-- **İnteraktif 3D Uluslararası Rota Ağı:** Kayseri merkezinden Avrupa, Balkanlar, Kafkasya ve Orta Asya'ya uzanan 11 ülke düğümü, sürükle-döndür 3D harita, WebAssembly destekli canlı mesafe/transit/navlun/CO₂ telemetrisi ve otomatik SVG yedekleme.
-- **3D Treyler & Euro Palet Yükleme Simülatörü:** Standart Tenteli (33 palet), Mega Treyler (66 palet), 40ft HC Konteyner (48 palet) ve YKT Ekspres Transporter Panelvan (6 palet) araç içi 3D palet yerleşimi.
+- **Adres:** Anbar Mah. Nakliyeciler Sitesi No:67, Melikgazi / Kayseri (`38.7595468, 35.3833666`)
+- **Telefon & WhatsApp:** `0541 108 62 83`
+- **E-posta:** `ykttransport@yerlikayatransport.com`
+- **Hizmetler:**
+  1. **Karayolu Taşımacılığı** (Komple Tır FTL, Parsiyel LTL, Ekspres)
+  2. **Denizyolu Taşımacılığı** (FCL / LCL Konteyner & Liman Bağlantısı)
+  3. **Proje Taşımacılığı** (Gabari Dışı & Ağır Lowbed Yükler)
+  4. **Uluslararası Ticaret** (İhracat/İthalat Rota & Tedarik Koordinasyonu)
 
-### 2. Gerçek Derlenmiş WebAssembly 1.0 Çekirdeği (`wasm/ykt_logistics_core.wasm`)
+---
+
+## Teknik Özellikler
+
+### 1. 1:10.000 Ölçekli Yüksek Detaylı Harita Motoru (`js/map-engine.js`)
+- **Leaflet 1.9.4** ile **Anbar Mah. Nakliyeciler Sitesi No:67** konumunda doğrudan **Zoom 16 (~1:10.000 sokak & yapı ölçeği)** ile açılır ve canlı sayısal ölçek göstergesi (`1 : 10.000 · Z16`) sunar.
+- **3 Harita Katmanı:** OpenStreetMap Sokak, Esri World Imagery **HD Uydu** (+ etiket katmanı) ve Carto Koyu Lojistik görünümü.
+- **Gerçek Uluslararası Güzergâhlar:** Türkiye, Balkanlar, Avrupa, Avrasya karayolu koridorları ve Akdeniz denizyolu hatları + canlı **WebAssembly** mesafe, transit süre, navlun ve CO₂ telemetrisi.
+
+### 2. Gerçek 3D GLB Çekici-Treyler & WebAssembly Yükleme Simülatörü (`js/three-scenes.js`)
+- `assets/models/ykt-semi-truck.glb` gerçek yüksek poligonlu çekici-treyler 3D modeli (`GLTFLoader` + `OrbitControls` + PMREM stüdyo PBR yansıma + YKT Transport yan giydirme).
+- **Kapalı Gövde / Yük İçi X-Ray** geçişi ve **3/4 Ön, Yan, Arka, Üst** kamera açıları.
+- Standart Tenteli (33 palet), Mega Treyler Çift Kat (66 palet), 40ft HC Denizyolu Konteyneri (48 palet) ve Ekspres Panelvan (6 palet) araç içi Euro palet yerleşimi doğrudan WebAssembly belleğinde hesaplanır.
+
+### 3. Gerçek Derlenmiş WebAssembly 1.0 Çekirdeği (`wasm/ykt_logistics_core.wasm`)
 `wasm/ykt_logistics_core.wat` kaynağından derlenen, sıfır dış bağımlılıklı ve V8 `WebAssembly.validate()` doğrulamalı **1.795 baytlık** gerçek `.wasm` modülü:
-- `approx_geodesic_km` — 6. derece Taylor kosinüs serisi ile jeodezik mesafe hesabı
-- `route_distance_km` — Taşıma moduna göre gerçek karayolu/deniz/hava/demiryolu mesafe katsayıları
-- `estimate_transit_hours` — Transit süre ve çift sürücü ekspres hesabı
-- `calculate_freight_eur` — Hacimsel ağırlık (Lademetre/IATA/W-M), ADR tehlikeli madde, emtia sigortası ve gümrükleme dahil EUR navlun hesabı
-- `calculate_co2_kg` — Euro-6 karayolu ve intermodal demiryolu karbon ayak izi hesabı
-- `pack_trailer_pallets` & `calc_load_utilization_pct` — 3D palet koordinatlarını doğrudan **WASM Linear Memory** tamponuna (`offset 24576`) yazar
-- `step_particles` & `step_convoys` — Three.js 3D parçacık ve konvoy animasyonlarını doğrudan WASM belleğinde günceller
+- `approx_geodesic_km` & `route_distance_km` — Jeodezik ve taşıma modu katsayılı rota mesafe hesabı
+- `estimate_transit_hours` — Transit süre tahmini
+- `calculate_freight_eur` — Hacimsel ağırlık, ADR ve sigorta destekli EUR navlun tahmini
+- `calculate_co2_kg` — Karbon salım tahmini
+- `pack_trailer_pallets` & `calc_load_utilization_pct` — 3D Euro palet koordinatlarını doğrudan **WASM Linear Memory** tamponuna (`offset 24576`) yazar
 
-### 3. Her Türlü Araç ve Cihazla Uyumluluk Entegrasyonu (`js/compat-engine.js`, `sw.js`, `manifest.webmanifest`)
-- **Masaüstü / 4K / Ultrawide:** Tam 60fps Three.js WebGL2 + yüksek çözünürlüklü PBR sahne.
-- **Mobil (iOS Safari / Android Chrome / Tablet):** Dokunmatik jestler, `viewport-fit=cover` çentik güvenliği, pil ve veri tasarrufu (`Save-Data`, `Battery API`) algılaması.
-- **Araç İçi Ekranlar / Kokpit HUD Modu (Android Automotive, CarPlay WebView, Kamyon ELD/MDT Tabletleri):** Tek tıkla veya otomatik devreye giren yüksek kontrastlı gece sürüş paleti, eldiven uyumlu `56px+` dokunmatik hedefler ve sabit alt operasyon komut çubuğu.
-- **Eski Tarayıcılar & Çevrimdışı Kullanım (PWA):** WebGL yoksa Canvas/SVG yedekleme, WebAssembly yoksa eşdeğer JS motoru yedekleme, Service Worker ile zayıf otoyol şebekesinde bile çevrimdışı çalışma.
+### 4. Çoklu Dil (TR / EN / DE) & Evrensel Cihaz Uyumluluğu (`js/i18n.js`, `js/compat-engine.js`, `sw.js`)
+- Tüm sayfalarda eksiksiz Türkçe, İngilizce ve Almanca dil değişimi (`?lang=tr|en|de` ve `localStorage`).
+- Masaüstü, tablet, mobil (iOS/Android `viewport-fit=cover`) ve düşük GPU'lu tarayıcılara arka planda sessizce uyum sağlayan otomatik performans yönetimi, Service Worker (PWA) çevrimdışı önbellekleme ve WebAssembly JS yedeklemesi.
 
 ---
 
-## Vercel & GitHub Pages ile Yayınlama
+## Yayınlama (Vercel & GitHub Pages)
 
-### Vercel (Önerilen)
-1. Yukarıdaki **Deploy with Vercel** düğmesine tıklayın veya Vercel Dashboard üzerinden `quantro11/ykt-transporter` reposunu içe aktarın.
-2. `vercel.json` dosyası `application/wasm` MIME başlığını, Service Worker kurallarını ve temiz URL yönlendirmelerini otomatik olarak yapılandırır (Build komutu gerektirmez, `Output Directory: .`).
-
-### GitHub Pages
-`.github/workflows/deploy-pages.yml` iş akışı her `main` push işleminde `.wasm` ikili dosyasını doğrular ve siteyi otomatik olarak GitHub Pages'e yayınlar.
+- **GitHub Pages:** `.github/workflows/deploy-pages.yml` her `main` push işleminde `.wasm` modülünü doğrulayıp otomatik yayınlar (`https://quantro11.github.io/ykt-transporter/`).
+- **Vercel:** `vercel.json` dosyası `application/wasm` ve `model/gltf-binary` başlıklarını otomatik ayarlar.
 
 ---
 
-## Kurumsal Bilgileri Özelleştirme
+## 3D Model Lisansı & Kaynak
 
-Telefon, e-posta, adres, filo istatistikleri ve sosyal medya bağlantılarının tamamını tek dosyadan değiştirebilirsiniz:
-- [`js/config.js`](./js/config.js)
-
-WebAssembly ikili dosyasını yeniden derlemek için:
-```powershell
-powershell -ExecutionPolicy Bypass -File .\wasm\build_wasm.ps1
-```
+- `assets/models/ykt-semi-truck.glb`: [`ir-engine/ir-engine-assets-basic`](https://github.com/ir-engine/ir-engine-assets-basic) (`assets/cars/SemiTruck.glb`, CPAL-1.0 lisansı).

@@ -1,7 +1,7 @@
 {
   "name": "YKT Transporter — Yerlikaya Transport",
-  "short_name": "YKT Transporter",
-  "description": "Kayseri merkezli uluslararası karayolu, denizyolu, havayolu, demiryolu taşımacılığı, depolama ve gümrük çözümleri. Three.js + WebAssembly destekli yeni nesil lojistik platformu.",
+  "short_name": "YKT Transport",
+  "description": "Kayseri Anbar Nakliyeciler Sitesi No:67 merkezli karayolu, denizyolu ve proje taşımacılığı çözümleri.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -12,9 +12,9 @@
   "categories": ["business", "logistics", "navigation"],
   "icons": [
     {
-      "src": "./assets/img/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./assets/img/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]

@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#16134A">
-<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./assets/img/favicon.png" type="image/png" sizes="192x192">
+<link rel="manifest" href="./manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -15,27 +16,48 @@
 <body>
 <header class="site-header is-stuck" id="ust">
   <div class="wrap site-header__in">
-    <a class="brand" href="./index.html"><img class="brand__dark" style="opacity:1;position:static" src="./assets/img/logo-dark.svg" width="260" height="46" alt="YKT Transporter"></a>
-    <nav class="nav" id="menu"><ul class="nav__list"><li><a href="./index.html">Anasayfa</a></li><li><a href="./kurumsal.html">Kurumsal</a></li><li><a href="./cozumler.html">Lojistik Çözümler</a></li><li><a href="./teklif-alin.html">Teklif Alın</a></li><li><a href="./iletisim.html">İletişim</a></li></ul></nav>
+    <a class="brand" href="./index.html" rel="home">
+      <span class="brand__badge"><img src="./assets/img/logo-ykt.png" width="48" height="48" alt="YKT Transport logo"></span>
+      <span class="brand__text"><span class="brand__name">YKT <b>TRANSPORTER</b></span><span class="brand__sub">YERLİKAYA TRANSPORT</span></span>
+    </a>
+    <nav class="nav" id="menu" aria-label="Ana menü">
+      <ul class="nav__list">
+        <li><a href="./index.html" data-i18n="nav_home">Anasayfa</a></li>
+        <li><a href="./kurumsal.html" data-i18n="nav_about">Kurumsal</a></li>
+        <li><a href="./cozumler.html" data-i18n="nav_solutions">Lojistik Çözümler</a></li>
+        <li><a href="./filomuz.html" data-i18n="nav_fleet">Filomuz</a></li>
+        <li><a href="./iletisim.html" data-i18n="nav_contact">İletişim</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__cta">
+      <div class="lang-switch"></div>
+      <a class="btn btn--red btn--sm" href="./teklif-alin.html" data-i18n="cta_quote">Teklif Al</a>
+      <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
-<main id="icerik" class="site-main" style="padding-top:120px">
+<main id="icerik" class="site-main" style="padding-top:110px">
   <section class="section section--tight">
     <div class="wrap wrap--narrow prose">
       <p class="eyebrow">6698 Sayılı Kanun</p>
-      <h1>KVKK Aydınlatma Metni</h1>
-      <p><strong>Veri Sorumlusu:</strong> YKT Transporter — Yerlikaya Transport Lojistik A.Ş. (Anbar Mah. Nakliyeciler Sitesi No:38, Melikgazi / Kayseri).</p>
+      <h1 data-i18n="ft_kvkk">KVKK Aydınlatma Metni</h1>
+      <p><strong>Veri Sorumlusu:</strong> YKT Transporter — Yerlikaya Transport (Anbar Mah. Nakliyeciler Sitesi No:67, Melikgazi / Kayseri).</p>
       <h2>1. Kişisel Verilerin İşlenme Amacı</h2>
       <p>Web sitemizde yer alan teklif ve iletişim formları aracılığıyla paylaşılan kimlik, iletişim ve sevkiyat bilgileri yalnızca taşıma tekliflerinin hazırlanması, operasyonel süreçlerin yürütülmesi ve yasal yükümlülüklerin yerine getirilmesi amacıyla işlenir.</p>
       <h2>2. Veri Güvenliği ve İstemci Taraflı Hesaplama</h2>
       <p>Platformumuzdaki 3D görselleştirme ve WebAssembly (WASM) navlun/palet hesaplamaları doğrudan tarayıcınızda yerel olarak çalışır; form gönderimi yapılmadıkça sunucuya kişisel veri aktarılmaz.</p>
       <h2>3. İlgili Kişinin Hakları</h2>
-      <p>KVKK'nın 11. maddesi kapsamındaki tüm taleplerinizi <a data-cfg-email href="mailto:info@ykttransporter.com">info@ykttransporter.com</a> adresine iletebilirsiniz.</p>
-      <p style="margin-top:32px"><a class="btn btn--navy" href="./index.html">Anasayfaya Dön</a></p>
+      <p>KVKK'nın 11. maddesi kapsamındaki tüm taleplerinizi <a data-cfg-email href="mailto:ykttransport@yerlikayatransport.com">ykttransport@yerlikayatransport.com</a> e-posta adresine veya <a data-cfg-phone href="tel:+905411086283">0541 108 62 83</a> numaralı telefon hattımıza iletebilirsiniz.</p>
+      <p style="margin-top:32px"><a class="btn btn--navy" href="./index.html" data-i18n="nav_home">Anasayfa</a></p>
     </div>
   </section>
 </main>
+<footer class="site-footer">
+  <div class="wrap site-footer__bottom"><p data-i18n="ft_copy">© 2026 YKT Transporter (Yerlikaya Transport). Tüm hakları saklıdır.</p><p><a href="./index.html" data-i18n="nav_home">Anasayfa</a> · <a href="./iletisim.html" data-i18n="nav_contact">İletişim</a></p></div>
+</footer>
 <script src="./js/config.js" defer></script>
+<script src="./js/compat-engine.js" defer></script>
+<script src="./js/i18n.js" defer></script>
 <script src="./js/app.js" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-const CACHE_NAME = "ykt-transporter-v1";
+const CACHE_NAME = "ykt-transporter-v2";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -14,11 +14,17 @@ const PRECACHE = [
   "./js/wasm-engine.js",
   "./js/compat-engine.js",
   "./js/i18n.js",
+  "./js/map-engine.js",
   "./js/three-scenes.js",
   "./js/app.js",
   "./wasm/ykt_logistics_core.wasm",
   "./assets/vendor/three.min.js",
-  "./assets/img/favicon.svg",
+  "./assets/vendor/GLTFLoader.js",
+  "./assets/vendor/OrbitControls.js",
+  "./assets/vendor/leaflet.js",
+  "./assets/vendor/leaflet.css",
+  "./assets/img/logo-ykt.png",
+  "./assets/img/favicon.png",
   "./manifest.webmanifest"
 ];
 

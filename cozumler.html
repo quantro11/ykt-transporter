@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#16134A">
-<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./assets/img/favicon.png" type="image/png" sizes="192x192">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <title>Lojistik Çözümler | YKT Transporter (Yerlikaya Transport)</title>
-<meta name="description" content="YKT Transporter (Yerlikaya Transport): Karayolu, denizyolu, havayolu, demiryolu taşımacılığı, depo yönetimi, proje taşımacılığı, dış ticaret ve gümrük hizmetleri.">
+<meta name="description" content="YKT Transporter (Yerlikaya Transport): Karayolu, denizyolu, proje taşımacılığı ve uluslararası ticaret çözümleri.">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="./css/main.css">
 </head>
@@ -18,11 +18,11 @@
 <a class="skip" href="#icerik">İçeriğe geç</a>
 <div class="topbar">
   <div class="wrap topbar__in">
-    <p class="topbar__tag"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg> Kayseri'den Avrupa ve dünyaya güvenle taşıyoruz</p>
+    <p class="topbar__tag"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg> <span data-i18n="topbar_tag">Kayseri'den Türkiye, Avrupa ve dünyaya güvenle taşıyoruz</span></p>
     <span class="wasm-pill" data-wasm-badge><i></i>WASM</span>
     <ul class="topbar__info">
-      <li><a data-cfg-phone href="tel:+903524449588">+90 352 444 95 88</a></li>
-      <li><a data-cfg-email href="mailto:info@ykttransporter.com">info@ykttransporter.com</a></li>
+      <li><a data-cfg-phone href="tel:+905411086283">0541 108 62 83</a></li>
+      <li><a data-cfg-email href="mailto:ykttransport@yerlikayatransport.com">ykttransport@yerlikayatransport.com</a></li>
     </ul>
   </div>
 </div>
@@ -30,38 +30,34 @@
 <header class="site-header" id="ust">
   <div class="wrap site-header__in">
     <a class="brand" href="./index.html" rel="home" aria-label="YKT Transporter Anasayfa">
-      <img class="brand__light" src="./assets/img/logo-white.svg" width="280" height="50" alt="YKT Transporter logo">
-      <img class="brand__dark" src="./assets/img/logo-dark.svg" width="280" height="50" alt="" aria-hidden="true">
+      <span class="brand__badge"><img src="./assets/img/logo-ykt.png" width="52" height="52" alt="YKT Transport logo"></span>
+      <span class="brand__text"><span class="brand__name">YKT <b>TRANSPORTER</b></span><span class="brand__sub">YERLİKAYA TRANSPORT</span></span>
     </a>
     <nav class="nav" id="menu" aria-label="Ana menü">
       <ul class="nav__list">
-        <li><a href="./index.html">Anasayfa</a></li>
-        <li><a href="./kurumsal.html">Kurumsal</a></li>
+        <li><a href="./index.html" data-i18n="nav_home">Anasayfa</a></li>
+        <li><a href="./kurumsal.html" data-i18n="nav_about">Kurumsal</a></li>
         <li class="menu-item-has-children current-menu-item">
-          <a href="./cozumler.html" aria-current="page">Lojistik Çözümler</a>
+          <a href="./cozumler.html" aria-current="page" data-i18n="nav_solutions">Lojistik Çözümler</a>
           <ul class="sub-menu">
-            <li><a href="#karayolu">Karayolu Taşımacılığı</a></li>
-            <li><a href="#denizyolu">Denizyolu Taşımacılığı</a></li>
-            <li><a href="#havayolu">Havayolu Taşımacılığı</a></li>
-            <li><a href="#demiryolu">Demiryolu Taşımacılığı</a></li>
-            <li><a href="#depo">Depo Yönetimi</a></li>
-            <li><a href="#proje">Proje Taşımacılığı</a></li>
-            <li><a href="#ticaret">Uluslararası Ticaret</a></li>
-            <li><a href="#gumruk">Gümrük İşlemleri</a></li>
+            <li><a href="#karayolu" data-i18n="svc_road">Karayolu Taşımacılığı</a></li>
+            <li><a href="#denizyolu" data-i18n="svc_sea">Denizyolu Taşımacılığı</a></li>
+            <li><a href="#proje" data-i18n="svc_project">Proje Taşımacılığı</a></li>
+            <li><a href="#ticaret" data-i18n="svc_trade">Uluslararası Ticaret</a></li>
           </ul>
         </li>
-        <li><a href="./filomuz.html">Filomuz</a></li>
-        <li><a href="./blog.html">Blog</a></li>
-        <li><a href="./iletisim.html">İletişim</a></li>
+        <li><a href="./filomuz.html" data-i18n="nav_fleet">Filomuz</a></li>
+        <li><a href="./blog.html" data-i18n="nav_blog">Blog</a></li>
+        <li><a href="./iletisim.html" data-i18n="nav_contact">İletişim</a></li>
       </ul>
       <div class="nav__mobile-cta">
-        <a class="btn btn--red" href="./teklif-alin.html">Hemen Teklif Al</a>
-        <a class="btn btn--ghost" data-cfg-phone href="tel:+903524449588">+90 352 444 95 88</a>
+        <a class="btn btn--red" href="./teklif-alin.html" data-i18n="cta_free_quote">Ücretsiz Teklif Al</a>
+        <a class="btn btn--ghost" data-cfg-phone href="tel:+905411086283">0541 108 62 83</a>
       </div>
     </nav>
     <div class="site-header__cta">
       <div class="lang-switch"></div>
-      <a class="btn btn--red btn--sm" href="./teklif-alin.html">Teklif Al</a>
+      <a class="btn btn--red btn--sm" href="./teklif-alin.html" data-i18n="cta_quote">Teklif Al</a>
       <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -72,10 +68,10 @@
     <div class="page-hero__media"><img src="./assets/img/svc-ticaret.jpg" alt="YKT Transporter entegre lojistik çözümleri"></div>
     <div class="page-hero__shade"></div>
     <div class="wrap page-hero__in">
-      <nav class="crumbs" aria-label="Sayfa yolu"><a href="./index.html">Anasayfa</a><span class="sep">/</span><span>Lojistik Çözümler</span></nav>
-      <p class="eyebrow eyebrow--light">Uçtan uca entegre lojistik</p>
-      <h1 class="page-hero__title">Lojistik Çözümler</h1>
-      <p class="page-hero__lead">Tek bir paletten ağır proje yüklerine; karayolu, denizyolu, havayolu ve demiryolunu tek muhatap altında birleştiriyoruz.</p>
+      <nav class="crumbs" aria-label="Sayfa yolu"><a href="./index.html" data-i18n="nav_home">Anasayfa</a><span class="sep">/</span><span data-i18n="nav_solutions">Lojistik Çözümler</span></nav>
+      <p class="eyebrow eyebrow--light" data-i18n="services_eyebrow">Lojistik Çözümler</p>
+      <h1 class="page-hero__title" data-i18n="nav_solutions">Lojistik Çözümler</h1>
+      <p class="page-hero__lead" data-i18n="services_sub">Tek bir paletten ağır proje yüklerine kadar; karayolu, denizyolu ve dış ticaret çözümlerimizle yükünüzü güvenle ulaştırıyoruz.</p>
     </div>
   </section>
 
@@ -83,130 +79,86 @@
     <div class="wrap layout-side">
       <div>
         <article class="prose" data-svc-panel="karayolu">
-          <h2>01 · Karayolu Taşımacılığı</h2>
+          <h2>01 · <span data-i18n="svc_road">Karayolu Taşımacılığı</span></h2>
           <img src="./assets/img/svc-karayolu.jpg" alt="YKT Transporter Karayolu Taşımacılığı">
-          <p><strong>YKT Transporter (Yerlikaya Transport)</strong>, 145 çekici ve 180 treylerden oluşan genç Euro-6 filosuyla Türkiye'nin 81 iline ve Avrupa, Balkanlar ile Avrasya'daki 23 ülkeye düzenli komple (FTL), parsiyel (LTL) ve ekspres transporter seferleri gerçekleştirir.</p>
+          <p><strong>YKT Transporter (Yerlikaya Transport)</strong>, Anbar Mah. Nakliyeciler Sitesi No:67 Melikgazi / Kayseri merkezinden Türkiye'nin 81 iline ve Avrupa, Balkanlar ile Avrasya koridorlarına düzenli komple (FTL), parsiyel (LTL) ve ekspres karayolu seferleri gerçekleştirir.</p>
           <ul>
             <li><strong>Komple Tır (FTL):</strong> 13.6m standart tenteli ve mega treylerlerle aktarmasız kapıdan kapıya teslim.</li>
-            <li><strong>Parsiyel (LTL / Grupaj):</strong> Haftalık planlı çıkışlarla yalnızca kullandığınız palet alanı kadar ödeme.</li>
-            <li><strong>YKT Ekspres Transporter:</strong> Acil 1–6 paletlik gönderiler için çift sürücülü hızlı panelvan hattı.</li>
-            <li><strong>7/24 GPS &amp; Sıcaklık Takibi:</strong> Sınır kapısı ve tahmini varış bildirimleri.</li>
+            <li><strong>Parsiyel (LTL / Grupaj):</strong> Planlı çıkışlarla yalnızca kullandığınız palet alanı kadar ekonomik taşıma.</li>
+            <li><strong>YKT Ekspres Panelvan:</strong> Acil 1–6 paletlik gönderiler için hızlı ve doğrudan ekspres hat.</li>
+            <li><strong>7/24 GPS Takibi:</strong> Anlık konum paylaşımı ve doğrudan Kayseri operasyon ekibinden bilgilendirme.</li>
           </ul>
-          <p><a class="btn btn--red" href="./teklif-alin.html?hizmet=Karayolu%20Ta%C5%9F%C4%B1mac%C4%B1l%C4%B1%C4%9F%C4%B1">Karayolu Teklifi Al</a></p>
+          <p><a class="btn btn--red" href="./teklif-alin.html?hizmet=Karayolu%20Ta%C5%9F%C4%B1mac%C4%B1l%C4%B1%C4%9F%C4%B1" data-i18n="cta_free_quote">Ücretsiz Teklif Al</a></p>
         </article>
 
         <article class="prose" data-svc-panel="denizyolu" hidden>
-          <h2>02 · Denizyolu Taşımacılığı</h2>
+          <h2>02 · <span data-i18n="svc_sea">Denizyolu Taşımacılığı</span></h2>
           <img src="./assets/img/svc-denizyolu.jpg" alt="YKT Transporter Denizyolu Taşımacılığı">
-          <p>Mersin, İzmir, Gemlik ve Ambarlı limanlarından tüm dünya limanlarına FCL (tam konteyner) ve LCL (parsiyel konteyner) çözümleri sunuyoruz. Kayseri merkezimizden limanlara ön taşıma ve varışta kapıya teslimi tek çatı altında yönetiyoruz.</p>
+          <p>Mersin, İzmir, Gemlik ve Marmara limanlarından dünya limanlarına FCL (tam konteyner) ve LCL (parsiyel konteyner) denizyolu taşımacılığı çözümleri sunuyoruz. Kayseri'den limana ön taşıma ve varışta kapıya teslimi tek elden koordine ediyoruz.</p>
           <ul>
             <li>20ft, 40ft Standart, 40ft High-Cube, Open-Top ve Reefer konteyner organizasyonu.</li>
-            <li>Düzenli armatör anlaşmaları ve rekabetçi navlun avantajı.</li>
-            <li>Liman içi gümrükleme, ardiye kontrolü ve konşimento süreç yönetimi.</li>
+            <li>Güvenilir armatör bağlantıları ile rekabetçi navlun ve düzenli sefer takvimi.</li>
+            <li>Liman ön-son karayolu bağlantısı, konşimento takibi ve şeffaf süreç bilgilendirmesi.</li>
           </ul>
-          <p><a class="btn btn--red" href="./teklif-alin.html?hizmet=Denizyolu%20Ta%C5%9F%C4%B1mac%C4%B1l%C4%B1%C4%9F%C4%B1">Denizyolu Teklifi Al</a></p>
-        </article>
-
-        <article class="prose" data-svc-panel="havayolu" hidden>
-          <h2>03 · Havayolu Taşımacılığı</h2>
-          <img src="./assets/img/svc-havayolu.jpg" alt="YKT Transporter Havayolu Taşımacılığı">
-          <p>Zaman kritik, yüksek değerli, hassas veya acil yedek parça gönderilerinizde havalimanından havalimanına ve kapıdan kapıya uluslararası hava kargo operasyonları yürütüyoruz.</p>
-          <ul>
-            <li>Standart, Ekspres ve Charter (tam uçak kiralama) hava kargo seçenekleri.</li>
-            <li>IATA standartlarında tehlikeli madde (DGR) ve ısı kontrollü farmasötik taşımalar.</li>
-            <li>Aynı gün Kayseri/İstanbul havalimanı bağlantı transferi.</li>
-          </ul>
-          <p><a class="btn btn--red" href="./teklif-alin.html?hizmet=Havayolu%20Ta%C5%9F%C4%B1mac%C4%B1l%C4%B1%C4%9F%C4%B1">Havayolu Teklifi Al</a></p>
-        </article>
-
-        <article class="prose" data-svc-panel="demiryolu" hidden>
-          <h2>04 · Demiryolu &amp; İntermodal Taşımacılık</h2>
-          <img src="./assets/img/svc-demiryolu.jpg" alt="YKT Transporter Demiryolu Taşımacılığı">
-          <p>Ağır ve düzenli hacimli yüklerde karayolu + demiryolu intermodal entegrasyonu ile hem maliyeti hem de karbon ayak izini %60'a varan oranlarda düşürüyoruz.</p>
-          <ul>
-            <li>Blok tren, vagon ve 45ft HCPW konteyner çözümleri.</li>
-            <li>Avrupa Yeşil Mutabakatı uyumlu düşük emisyonlu lojistik koridorları.</li>
-            <li>Sınır kapısı yoğunluğundan etkilenmeyen öngörülebilir transit süreler.</li>
-          </ul>
-          <p><a class="btn btn--red" href="./teklif-alin.html?hizmet=Demiryolu%20Ta%C5%9F%C4%B1mac%C4%B1l%C4%B1%C4%9F%C4%B1">Demiryolu Teklifi Al</a></p>
-        </article>
-
-        <article class="prose" data-svc-panel="depo" hidden>
-          <h2>05 · Depo Yönetimi</h2>
-          <img src="./assets/img/svc-depo.jpg" alt="YKT Transporter Depo Yönetimi">
-          <p>Kayseri Anbar yerleşkemizdeki 12.000 m² kapalı raflı depo ve 26.000 m² açık stok sahamızda barkodlu stok takibi, sipariş toplama (picking), paletleme, etiketleme ve konsolidasyon hizmetleri veriyoruz.</p>
-          <ul>
-            <li>7/24 güvenlik kameralı, yangın algılama sistemli ve sigortalı tesis.</li>
-            <li>Gümrüklü antrepo ve serbest depolama seçenekleri.</li>
-            <li>Taşıma filomuzla aynı yerleşkede sıfır aktarma gecikmesi.</li>
-          </ul>
-          <p><a class="btn btn--red" href="./teklif-alin.html?hizmet=Depo%20Y%C3%B6netimi">Depolama Teklifi Al</a></p>
+          <p><a class="btn btn--red" href="./teklif-alin.html?hizmet=Denizyolu%20Ta%C5%9F%C4%B1mac%C4%B1l%C4%B1%C4%9F%C4%B1" data-i18n="cta_free_quote">Ücretsiz Teklif Al</a></p>
         </article>
 
         <article class="prose" data-svc-panel="proje" hidden>
-          <h2>06 · Proje &amp; Ağır Yük Taşımacılığı</h2>
+          <h2>03 · <span data-i18n="svc_project">Proje Taşımacılığı</span></h2>
           <img src="./assets/img/svc-proje.jpg" alt="YKT Transporter Proje Taşımacılığı">
-          <p>Enerji türbinleri, fabrika makineleri, çelik konstrüksiyonlar ve gabari dışı ağır ekipmanlar için güzergâh etüdü, eskort aracı, yol izinleri ve çok akslı lowbed operasyonlarını mühendislik hassasiyetiyle yönetiyoruz.</p>
+          <p>Fabrika makineleri, çelik konstrüksiyonlar, enerji ekipmanları ve gabari dışı ağır sanayi yükleriniz için güzergâh etüdü, eskort aracı, yol izinleri ve özel lowbed taşımalarını mühendislik hassasiyetiyle planlıyoruz.</p>
           <ul>
-            <li>Özel lowbed, uzayabilen platform ve modüler ağır nakliye ekipmanları.</li>
-            <li>Köprü, tünel yükseklik/tonaj analizleri ve karayolu geçiş izinleri.</li>
-            <li>Vinç, lashing (sabitleme) ve proje bazlı tam kapsamlı sigorta.</li>
+            <li>Özel lowbed, uzayabilen platform ve ağır nakliye ekipman organizasyonu.</li>
+            <li>Köprü, tünel yükseklik/tonaj analizleri ve karayolu geçiş izin planlaması.</li>
+            <li>Vinç koordinasyonu, standartlara uygun lashing (sabitleme) ve güvenli teslimat.</li>
           </ul>
-          <p><a class="btn btn--red" href="./teklif-alin.html?hizmet=Proje%20Ta%C5%9F%C4%B1mac%C4%B1l%C4%B1%C4%9F%C4%B1">Proje Taşımacılığı Teklifi Al</a></p>
+          <p><a class="btn btn--red" href="./teklif-alin.html?hizmet=Proje%20Ta%C5%9F%C4%B1mac%C4%B1l%C4%B1%C4%9F%C4%B1" data-i18n="cta_free_quote">Ücretsiz Teklif Al</a></p>
         </article>
 
         <article class="prose" data-svc-panel="ticaret" hidden>
-          <h2>07 · Uluslararası Ticaret Danışmanlığı</h2>
+          <h2>04 · <span data-i18n="svc_trade">Uluslararası Ticaret</span></h2>
           <img src="./assets/img/svc-ticaret.jpg" alt="YKT Transporter Uluslararası Ticaret">
-          <p>İlk kez ihracat yapacak üreticilerden global tedarik ağı yöneten sanayicilere kadar Incoterms seçimi, GTİP uyumu, maliyet analizi ve dış ticaret risk yönetimi desteği sağlıyoruz.</p>
-          <p><a class="btn btn--red" href="./iletisim.html">Danışmanlık Talep Et</a></p>
-        </article>
-
-        <article class="prose" data-svc-panel="gumruk" hidden>
-          <h2>08 · Gümrük İşlemleri</h2>
-          <img src="./assets/img/svc-gumruk.jpg" alt="YKT Transporter Gümrük İşlemleri">
-          <p>Kendi dış operasyon ekibimiz ve anlaşmalı gümrük müşavirlerimizle ihracat, ithalat, NCTS transit, CMR, A.TR, EUR.1 ve menşe belgelerinizi eksiksiz hazırlayarak sınır beklemelerini ortadan kaldırıyoruz.</p>
-          <p><a class="btn btn--red" href="./iletisim.html">Gümrük Ekibimizle Görüşün</a></p>
+          <p>İlk kez ihracat yapacak üreticilerden uluslararası pazarlara düzenli yük gönderen sanayicilere kadar Incoterms teslim şekli seçimi, rota ve maliyet analizi, tedarik zinciri planlaması ve operasyon koordinasyonu sağlıyoruz.</p>
+          <ul>
+            <li>İhracat ve ithalat sevkiyatlarında en verimli karayolu / denizyolu kombinasyonunun belirlenmesi.</li>
+            <li>EXW, FCA, FOB, CIF ve DAP gibi Incoterms teslim koşullarında lojistik maliyet karşılaştırması.</li>
+            <li>Doğrudan tek muhatap operasyon yöneticisi ile uçtan uca iletişim.</li>
+          </ul>
+          <p><a class="btn btn--red" href="./iletisim.html" data-i18n="cta_contact">Bize Ulaşın</a></p>
         </article>
       </div>
 
       <aside class="side">
         <nav class="side-box side-nav" aria-label="Hizmet listesi">
-          <p class="side-box__title">Lojistik Çözümler</p>
+          <p class="side-box__title" data-i18n="nav_solutions">Lojistik Çözümler</p>
           <ul>
-            <li data-svc-tab="karayolu" class="is-active"><button type="button">01 · Karayolu Taşımacılığı</button></li>
-            <li data-svc-tab="denizyolu"><button type="button">02 · Denizyolu Taşımacılığı</button></li>
-            <li data-svc-tab="havayolu"><button type="button">03 · Havayolu Taşımacılığı</button></li>
-            <li data-svc-tab="demiryolu"><button type="button">04 · Demiryolu Taşımacılığı</button></li>
-            <li data-svc-tab="depo"><button type="button">05 · Depo Yönetimi</button></li>
-            <li data-svc-tab="proje"><button type="button">06 · Proje Taşımacılığı</button></li>
-            <li data-svc-tab="ticaret"><button type="button">07 · Uluslararası Ticaret</button></li>
-            <li data-svc-tab="gumruk"><button type="button">08 · Gümrük İşlemleri</button></li>
+            <li data-svc-tab="karayolu" class="is-active"><button type="button">01 · <span data-i18n="svc_road">Karayolu Taşımacılığı</span></button></li>
+            <li data-svc-tab="denizyolu"><button type="button">02 · <span data-i18n="svc_sea">Denizyolu Taşımacılığı</span></button></li>
+            <li data-svc-tab="proje"><button type="button">03 · <span data-i18n="svc_project">Proje Taşımacılığı</span></button></li>
+            <li data-svc-tab="ticaret"><button type="button">04 · <span data-i18n="svc_trade">Uluslararası Ticaret</span></button></li>
           </ul>
         </nav>
         <div class="side-box side-cta">
-          <p class="side-cta__eyebrow">Hızlı Destek</p>
-          <p class="side-cta__title">Yükünüze en uygun modu birlikte seçelim.</p>
-          <a class="btn btn--red btn--block" href="./teklif-alin.html">Ücretsiz Teklif Al</a>
-          <a class="side-cta__phone" data-cfg-phone href="tel:+903524449588">+90 352 444 95 88</a>
+          <p class="side-cta__eyebrow" data-i18n="call_us">Bize Ulaşın</p>
+          <p class="side-cta__title" data-i18n="cta_ready">Yükünüz hazır mı?</p>
+          <a class="btn btn--red btn--block" href="./teklif-alin.html" data-i18n="cta_free_quote">Ücretsiz Teklif Al</a>
+          <a class="side-cta__phone" data-cfg-phone href="tel:+905411086283">0541 108 62 83</a>
         </div>
       </aside>
     </div>
   </section>
 </main>
 
+<section class="cta-band"><div class="wrap cta-band__in"><div><p class="eyebrow eyebrow--light" data-i18n="cta_ready">Yükünüz hazır mı?</p><h2 class="cta-band__title" data-i18n-html="cta_band_h2">Yükünüz için size özel <span>taşıma teklifi</span> alın.</h2></div><div class="cta-band__actions"><a class="btn btn--red btn--lg" href="./teklif-alin.html" data-i18n="cta_free_quote">Ücretsiz Teklif Al</a><a class="btn btn--glass btn--lg" data-cfg-wa href="https://wa.me/905411086283" target="_blank" rel="noopener"><span>WhatsApp · 0541 108 62 83</span></a></div></div></section>
+
 <footer class="site-footer">
-  <div class="wrap compat-bar"><div class="compat-bar__info"><strong>Cihaz &amp; Araç Uyumluluk Motoru:</strong> <span id="compat-live-status">Algılanıyor…</span></div><div class="compat-bar__btns"><button type="button" data-compat-btn="auto" class="is-active">Otomatik</button><button type="button" data-compat-btn="ultra3d">Masaüstü 3D</button><button type="button" data-compat-btn="eco">Mobil / Düşük Güç</button><button type="button" data-compat-btn="vehicle">Araç İçi Kokpit HUD</button></div></div>
-  <div class="wrap site-footer__bottom"><p>© 2026 YKT Transporter (Yerlikaya Transport). Tüm hakları saklıdır.</p><p><a href="./index.html">Anasayfa</a> · <a href="./kvkk.html">KVKK</a></p></div>
+  <div class="wrap site-footer__bottom"><p data-i18n="ft_copy">© 2026 YKT Transporter (Yerlikaya Transport). Tüm hakları saklıdır.</p><p><a href="./index.html" data-i18n="nav_home">Anasayfa</a> · <a href="./iletisim.html" data-i18n="nav_contact">İletişim</a> · <a href="./kvkk.html" data-i18n="ft_kvkk">KVKK</a></p></div>
 </footer>
 
-<nav class="vehicle-dock"><a class="is-primary" href="./teklif-alin.html">Hızlı Teklif</a><a href="./index.html">Anasayfa</a><a data-cfg-phone href="tel:+903524449588">Operasyon Ara</a><button type="button" data-compat-btn="auto">Kokpitten Çık</button></nav>
-<script src="./assets/vendor/three.min.js" defer></script>
 <script src="./js/config.js" defer></script>
 <script src="./js/wasm-engine.js" defer></script>
 <script src="./js/compat-engine.js" defer></script>
 <script src="./js/i18n.js" defer></script>
-<script src="./js/three-scenes.js" defer></script>
 <script src="./js/app.js" defer></script>
 </body>
 </html>

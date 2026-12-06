@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#16134A">
-<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./assets/img/favicon.png" type="image/png" sizes="192x192">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <title>Blog &amp; Lojistik Rehberi | YKT Transporter (Yerlikaya Transport)</title>
-<meta name="description" content="YKT Transporter (Yerlikaya Transport) lojistik rehberi, uluslararası taşımacılık, CMR, Incoterms ve filo haberleri.">
+<meta name="description" content="YKT Transporter (Yerlikaya Transport) lojistik rehberi, karayolu, denizyolu, proje taşımacılığı ve Incoterms haberleri.">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="./css/main.css">
 </head>
@@ -18,11 +18,11 @@
 <a class="skip" href="#icerik">İçeriğe geç</a>
 <div class="topbar">
   <div class="wrap topbar__in">
-    <p class="topbar__tag"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg> Kayseri'den Avrupa ve dünyaya güvenle taşıyoruz</p>
+    <p class="topbar__tag"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg> <span data-i18n="topbar_tag">Kayseri'den Türkiye, Avrupa ve dünyaya güvenle taşıyoruz</span></p>
     <span class="wasm-pill" data-wasm-badge><i></i>WASM</span>
     <ul class="topbar__info">
-      <li><a data-cfg-phone href="tel:+903524449588">+90 352 444 95 88</a></li>
-      <li><a data-cfg-email href="mailto:info@ykttransporter.com">info@ykttransporter.com</a></li>
+      <li><a data-cfg-phone href="tel:+905411086283">0541 108 62 83</a></li>
+      <li><a data-cfg-email href="mailto:ykttransport@yerlikayatransport.com">ykttransport@yerlikayatransport.com</a></li>
     </ul>
   </div>
 </div>
@@ -30,38 +30,34 @@
 <header class="site-header" id="ust">
   <div class="wrap site-header__in">
     <a class="brand" href="./index.html" rel="home" aria-label="YKT Transporter Anasayfa">
-      <img class="brand__light" src="./assets/img/logo-white.svg" width="280" height="50" alt="YKT Transporter logo">
-      <img class="brand__dark" src="./assets/img/logo-dark.svg" width="280" height="50" alt="" aria-hidden="true">
+      <span class="brand__badge"><img src="./assets/img/logo-ykt.png" width="52" height="52" alt="YKT Transport logo"></span>
+      <span class="brand__text"><span class="brand__name">YKT <b>TRANSPORTER</b></span><span class="brand__sub">YERLİKAYA TRANSPORT</span></span>
     </a>
     <nav class="nav" id="menu" aria-label="Ana menü">
       <ul class="nav__list">
-        <li><a href="./index.html">Anasayfa</a></li>
-        <li><a href="./kurumsal.html">Kurumsal</a></li>
+        <li><a href="./index.html" data-i18n="nav_home">Anasayfa</a></li>
+        <li><a href="./kurumsal.html" data-i18n="nav_about">Kurumsal</a></li>
         <li class="menu-item-has-children">
-          <a href="./cozumler.html">Lojistik Çözümler</a>
+          <a href="./cozumler.html" data-i18n="nav_solutions">Lojistik Çözümler</a>
           <ul class="sub-menu">
-            <li><a href="./cozumler.html#karayolu">Karayolu Taşımacılığı</a></li>
-            <li><a href="./cozumler.html#denizyolu">Denizyolu Taşımacılığı</a></li>
-            <li><a href="./cozumler.html#havayolu">Havayolu Taşımacılığı</a></li>
-            <li><a href="./cozumler.html#demiryolu">Demiryolu Taşımacılığı</a></li>
-            <li><a href="./cozumler.html#depo">Depo Yönetimi</a></li>
-            <li><a href="./cozumler.html#proje">Proje Taşımacılığı</a></li>
-            <li><a href="./cozumler.html#ticaret">Uluslararası Ticaret</a></li>
-            <li><a href="./cozumler.html#gumruk">Gümrük İşlemleri</a></li>
+            <li><a href="./cozumler.html#karayolu" data-i18n="svc_road">Karayolu Taşımacılığı</a></li>
+            <li><a href="./cozumler.html#denizyolu" data-i18n="svc_sea">Denizyolu Taşımacılığı</a></li>
+            <li><a href="./cozumler.html#proje" data-i18n="svc_project">Proje Taşımacılığı</a></li>
+            <li><a href="./cozumler.html#ticaret" data-i18n="svc_trade">Uluslararası Ticaret</a></li>
           </ul>
         </li>
-        <li><a href="./filomuz.html">Filomuz</a></li>
-        <li class="current-menu-item"><a href="./blog.html" aria-current="page">Blog</a></li>
-        <li><a href="./iletisim.html">İletişim</a></li>
+        <li><a href="./filomuz.html" data-i18n="nav_fleet">Filomuz</a></li>
+        <li class="current-menu-item"><a href="./blog.html" aria-current="page" data-i18n="nav_blog">Blog</a></li>
+        <li><a href="./iletisim.html" data-i18n="nav_contact">İletişim</a></li>
       </ul>
       <div class="nav__mobile-cta">
-        <a class="btn btn--red" href="./teklif-alin.html">Hemen Teklif Al</a>
-        <a class="btn btn--ghost" data-cfg-phone href="tel:+903524449588">+90 352 444 95 88</a>
+        <a class="btn btn--red" href="./teklif-alin.html" data-i18n="cta_free_quote">Ücretsiz Teklif Al</a>
+        <a class="btn btn--ghost" data-cfg-phone href="tel:+905411086283">0541 108 62 83</a>
       </div>
     </nav>
     <div class="site-header__cta">
       <div class="lang-switch"></div>
-      <a class="btn btn--red btn--sm" href="./teklif-alin.html">Teklif Al</a>
+      <a class="btn btn--red btn--sm" href="./teklif-alin.html" data-i18n="cta_quote">Teklif Al</a>
       <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -69,13 +65,13 @@
 
 <main id="icerik" class="site-main">
   <section class="page-hero">
-    <div class="page-hero__media"><img src="./assets/img/svc-demiryolu.jpg" alt="YKT Transporter Blog ve Lojistik Rehberi"></div>
+    <div class="page-hero__media"><img src="./assets/img/svc-karayolu.jpg" alt="YKT Transporter Blog ve Lojistik Rehberi"></div>
     <div class="page-hero__shade"></div>
     <div class="wrap page-hero__in">
-      <nav class="crumbs" aria-label="Sayfa yolu"><a href="./index.html">Anasayfa</a><span class="sep">/</span><span>Blog</span></nav>
-      <p class="eyebrow eyebrow--light">Blog &amp; Haberler</p>
-      <h1 class="page-hero__title">Lojistik Rehberi &amp; Güncel Haberler</h1>
-      <p class="page-hero__lead">Taşımacılık, dış ticaret, gümrük mevzuatı ve YKT Transporter filosundan en güncel içerikler.</p>
+      <nav class="crumbs" aria-label="Sayfa yolu"><a href="./index.html" data-i18n="nav_home">Anasayfa</a><span class="sep">/</span><span data-i18n="nav_blog">Blog</span></nav>
+      <p class="eyebrow eyebrow--light" data-i18n="blog_eyebrow">Blog &amp; Haberler</p>
+      <h1 class="page-hero__title" data-i18n="blog_eyebrow">Blog &amp; Haberler</h1>
+      <p class="page-hero__lead">Karayolu, denizyolu, proje taşımacılığı ve uluslararası ticaret dünyasından pratik rehberler ve YKT Transporter gelişmeleri.</p>
     </div>
   </section>
 
@@ -96,80 +92,80 @@
 
       <div class="cards">
         <article class="card reveal" data-blog-card data-blog-cat="rehber"
-          data-title="Parsiyel Taşımacılık Nedir? Komple Tırdan Farkı ve 7 Avantajı"
+          data-title="Parsiyel Taşımacılık Nedir? Komple Tırdan Farkı ve Avantajları"
           data-meta="Lojistik Rehberi · 10 Kasım 2026 · 7 dk"
-          data-body="<p>Parsiyel taşımacılık (LTL - Less Than Truckload), aynı güzergâha giden farklı göndericilerin yüklerinin tek bir treylerde konsolide edilerek taşındığı ekonomik taşıma modelidir.</p><h3>Başlıca Avantajları</h3><ul><li>Yalnızca kullandığınız lademetre / metreküp kadar ödeme yaparsınız.</li><li>Haftalık düzenli Avrupa çıkışlarıyla stok devir hızınız artar.</li><li>YKT Transporter Kayseri deposunda palet birleştirme ve gümrükleme tek merkezden yapılır.</li></ul>">
+          data-body="<p>Parsiyel taşımacılık (LTL - Less Than Truckload), aynı güzergâha giden farklı göndericilerin yüklerinin tek bir treylerde planlı biçimde birleştirilerek taşındığı ekonomik karayolu modelidir.</p><h3>Başlıca Avantajları</h3><ul><li>Yalnızca kullandığınız lademetre ve palet alanı kadar ödeme yaparsınız.</li><li>Haftalık düzenli Avrupa ve yurt içi çıkışlarıyla sevkiyat sıklığınız artar.</li><li>YKT Transporter operasyon ekibi her paleti adresinden güvenle teslim alır ve alıcısına ulaştırır.</li></ul>">
           <a class="card__media" href="#" data-open-article><img src="./assets/img/svc-karayolu.jpg" alt="Parsiyel taşımacılık" loading="lazy"></a>
           <div class="card__body">
             <p class="card__meta"><span class="chip">Lojistik Rehberi</span><time datetime="2026-11-10">10 Kasım 2026</time><span>· 7 dk</span></p>
-            <h3 class="card__title"><a href="#" data-open-article>Parsiyel Taşımacılık Nedir? Komple Tırdan Farkı ve 7 Avantajı</a></h3>
+            <h3 class="card__title"><a href="#" data-open-article>Parsiyel Taşımacılık Nedir? Komple Tırdan Farkı ve Avantajları</a></h3>
             <p class="card__excerpt">Bir tırı dolduramayan yükleriniz için en ekonomik yol: parsiyel (LTL) taşımacılık ve yük optimizasyonu.</p>
-            <a class="link-arrow" href="#" data-open-article>Devamını oku →</a>
+            <a class="link-arrow" href="#" data-open-article><span data-i18n="cta_read_more">Devamını oku</span> →</a>
           </div>
         </article>
 
         <article class="card reveal" data-blog-card data-blog-cat="rehber"
-          data-title="CMR Belgesi Nedir? Uluslararası Taşımada Bilinmesi Gereken 6 Kritik Bilgi"
+          data-title="Denizyolu Konteyner Taşımacılığında FCL ve LCL Farkları"
           data-meta="Lojistik Rehberi · 28 Ekim 2026 · 6 dk"
-          data-body="<p>CMR (Convention Relative au Contrat de Transport International de Marchandises par Route), uluslararası karayolu eşya taşımacılığında gönderici, taşıyıcı ve alıcı arasındaki hukuki sorumlulukları düzenleyen standart taşıma senedidir.</p><p>YKT Transporter dış operasyon ekibi, CMR belgelerini yükleme öncesinde ticari fatura ve çeki listesiyle birebir kontrol ederek sınır geçişlerini hızlandırır.</p>">
-          <a class="card__media" href="#" data-open-article><img src="./assets/img/svc-gumruk.jpg" alt="CMR belgesi" loading="lazy"></a>
+          data-body="<p>Uluslararası denizyolu taşımacılığında yük hacminize göre iki temel model bulunur: FCL (Full Container Load - Tam Konteyner) ve LCL (Less than Container Load - Parsiyel Konteyner).</p><ul><li><strong>FCL:</strong> 20ft veya 40ft konteynerin tamamının tek göndericiye tahsis edildiği hızlı ve mühürlü taşıma modelidir.</li><li><strong>LCL:</strong> Bir konteyneri doldurmayan yüklerin konsolide edilerek metreküp bazında ekonomik taşınmasıdır.</li></ul><p>YKT Transporter olarak Mersin, İzmir ve Marmara liman bağlantılarıyla her iki modelde çözüm üretiyoruz.</p>">
+          <a class="card__media" href="#" data-open-article><img src="./assets/img/svc-denizyolu.jpg" alt="FCL ve LCL konteyner taşımacılığı" loading="lazy"></a>
           <div class="card__body">
             <p class="card__meta"><span class="chip">Lojistik Rehberi</span><time datetime="2026-10-28">28 Ekim 2026</time><span>· 6 dk</span></p>
-            <h3 class="card__title"><a href="#" data-open-article>CMR Belgesi Nedir? Uluslararası Taşımada 6 Kritik Bilgi</a></h3>
-            <p class="card__excerpt">Uluslararası karayolu taşımacılığının temel belgesi olan CMR'ın düzenlenmesi ve hukuki sorumlulukları.</p>
-            <a class="link-arrow" href="#" data-open-article>Devamını oku →</a>
+            <h3 class="card__title"><a href="#" data-open-article>Denizyolu Konteyner Taşımacılığında FCL ve LCL Farkları</a></h3>
+            <p class="card__excerpt">İhracat ve ithalat yüklerinizde tam konteyner (FCL) ile parsiyel konteyner (LCL) seçiminde dikkat edilmesi gerekenler.</p>
+            <a class="link-arrow" href="#" data-open-article><span data-i18n="cta_read_more">Devamını oku</span> →</a>
           </div>
         </article>
 
         <article class="card reveal" data-blog-card data-blog-cat="rehber"
           data-title="Incoterms Teslim Şekilleri: 11 Kuralın Pratik Rehberi"
           data-meta="Lojistik Rehberi · 14 Ekim 2026 · 7 dk"
-          data-body="<p>Incoterms kuralları, uluslararası ticarette satıcı ile alıcı arasında nakliye masraflarının, sigortanın ve gümrük sorumluluğunun tam olarak hangi noktada el değiştirdiğini belirler.</p><ul><li><strong>EXW:</strong> Alıcı yükü fabrikadan teslim alır.</li><li><strong>FCA / FOB:</strong> Satıcı ihracat gümrüğünü tamamlayıp taşıyıcıya teslim eder.</li><li><strong>DAP / DDP:</strong> Satıcı yükü varış adresine kadar ulaştırır.</li></ul>">
+          data-body="<p>Incoterms kuralları, uluslararası ticarette satıcı ile alıcı arasında nakliye masraflarının, sigorta ve taşıma riskinin tam olarak hangi noktada el değiştirdiğini belirler.</p><ul><li><strong>EXW:</strong> Alıcı yükü satıcının adresinden teslim alır.</li><li><strong>FCA / FOB:</strong> Satıcı yükü belirlenen taşıyıcıya veya liman gemisine teslim eder.</li><li><strong>DAP:</strong> Satıcı yükü varış adresine kadar ulaştırır.</li></ul>">
           <a class="card__media" href="#" data-open-article><img src="./assets/img/svc-ticaret.jpg" alt="Incoterms kuralları" loading="lazy"></a>
           <div class="card__body">
             <p class="card__meta"><span class="chip">Lojistik Rehberi</span><time datetime="2026-10-14">14 Ekim 2026</time><span>· 7 dk</span></p>
             <h3 class="card__title"><a href="#" data-open-article>Incoterms Teslim Şekilleri: 11 Kuralın Pratik Rehberi</a></h3>
-            <p class="card__excerpt">EXW'den DDP'ye tüm Incoterms kuralları, masraf ve risk paylaşımı tabloları.</p>
-            <a class="link-arrow" href="#" data-open-article>Devamını oku →</a>
+            <p class="card__excerpt">EXW'den DAP'ye tüm Incoterms kuralları, masraf ve risk paylaşımı tabloları.</p>
+            <a class="link-arrow" href="#" data-open-article><span data-i18n="cta_read_more">Devamını oku</span> →</a>
           </div>
         </article>
 
         <article class="card reveal" data-blog-card data-blog-cat="haber"
-          data-title="YKT Transporter Filosuna Yeni Euro-6 Çekici ve Dijital Kokpit Entegrasyonu"
+          data-title="YKT Transporter Kayseri'den Avrupa ve Balkanlar'a Düzenli Karayolu Seferleri"
           data-meta="Haberler · 18 Kasım 2026 · 4 dk"
-          data-body="<p>YKT Transporter (Yerlikaya Transport), Avrupa ve Balkanlar hattındaki kapasitesini artırmak üzere yeni nesil Euro-6 çekicileri ve araç içi uydu/kokpit ekran entegrasyonunu devreye aldı.</p><p>Yeni WebAssembly tabanlı yük optimizasyon platformumuzla hem yakıt verimliliği hem de zamanında teslimat performansımız yeni bir seviyeye ulaştı.</p>">
-          <a class="card__media" href="#" data-open-article><img src="./assets/img/about-fleet.jpg" alt="YKT Transporter yeni filo" loading="lazy"></a>
+          data-body="<p>YKT Transporter (Yerlikaya Transport), Anbar Mah. Nakliyeciler Sitesi No:67 Melikgazi / Kayseri operasyon merkezinden Almanya, İtalya, Hollanda, Avusturya, Polonya ve Balkan ülkelerine düzenli karayolu seferlerini artırdı.</p><p>WebAssembly tabanlı rota/navlun hesaplayıcımız ve 3D yükleme simülatörümüz sayesinde müşterilerimiz teklif ve yük planlama süreçlerini saniyeler içinde tamamlayabiliyor.</p>">
+          <a class="card__media" href="#" data-open-article><img src="./assets/img/about-fleet.jpg" alt="YKT Transporter Avrupa seferleri" loading="lazy"></a>
           <div class="card__body">
             <p class="card__meta"><span class="chip">Haberler</span><time datetime="2026-11-18">18 Kasım 2026</time><span>· 4 dk</span></p>
-            <h3 class="card__title"><a href="#" data-open-article>YKT Transporter Filosuna Yeni Euro-6 Çekici Yatırımı</a></h3>
-            <p class="card__excerpt">Gençleşen YKT filosu ve araç içi kokpit ekran entegrasyonuyla Avrupa hatlarında daha hızlı teslimat.</p>
-            <a class="link-arrow" href="#" data-open-article>Devamını oku →</a>
-          </div>
-        </article>
-
-        <article class="card reveal" data-blog-card data-blog-cat="haber"
-          data-title="İntermodal Taşımacılık ile Karbon Ayak İzini %60 Azaltın"
-          data-meta="Haberler · 2 Ekim 2026 · 5 dk"
-          data-body="<p>Avrupa Birliği Yeşil Mutabakatı kapsamında karbon salım raporlaması ihracatçılar için kritik hale geldi. YKT Transporter, karayolu ve demiryolunu birleştiren intermodal seferlerle CO₂ emisyonunu ortalama %60 azaltıyor.</p>">
-          <a class="card__media" href="#" data-open-article><img src="./assets/img/svc-demiryolu.jpg" alt="İntermodal taşımacılık" loading="lazy"></a>
-          <div class="card__body">
-            <p class="card__meta"><span class="chip">Haberler</span><time datetime="2026-10-02">2 Ekim 2026</time><span>· 5 dk</span></p>
-            <h3 class="card__title"><a href="#" data-open-article>İntermodal Taşımacılık ile Karbon Ayak İzini %60 Azaltın</a></h3>
-            <p class="card__excerpt">Yeşil Mutabakat uyumlu demiryolu + karayolu birleşik hatlarının maliyet ve çevre avantajları.</p>
-            <a class="link-arrow" href="#" data-open-article>Devamını oku →</a>
+            <h3 class="card__title"><a href="#" data-open-article>YKT Transporter Avrupa ve Balkanlar Hattında Düzenli Seferler</a></h3>
+            <p class="card__excerpt">GPS takipli araçlarımız ve dijital rota planlama altyapımızla Avrupa koridorlarında kesintisiz teslimat.</p>
+            <a class="link-arrow" href="#" data-open-article><span data-i18n="cta_read_more">Devamını oku</span> →</a>
           </div>
         </article>
 
         <article class="card reveal" data-blog-card data-blog-cat="rehber"
-          data-title="Lojistik Maliyetlerini Düşürmenin 8 Etkili Yolu"
+          data-title="Gabari Dışı Proje ve Ağır Yük Taşımacılığında Güzergâh Planlaması"
+          data-meta="Lojistik Rehberi · 2 Ekim 2026 · 5 dk"
+          data-body="<p>Standart ölçü ve tonaj sınırlarını aşan sanayi makineleri ve proje ekipmanları için taşıma öncesi yol etüdü, köprü/tünel yükseklik analizi ve uygun lowbed ekipman seçimi kritik öneme sahiptir.</p><p>YKT Transporter proje ekibi, başlangıç noktasından şantiye teslimine kadar tüm saha koordinasyonunu eksiksiz yürütür.</p>">
+          <a class="card__media" href="#" data-open-article><img src="./assets/img/svc-proje.jpg" alt="Proje ve ağır yük taşımacılığı" loading="lazy"></a>
+          <div class="card__body">
+            <p class="card__meta"><span class="chip">Lojistik Rehberi</span><time datetime="2026-10-02">2 Ekim 2026</time><span>· 5 dk</span></p>
+            <h3 class="card__title"><a href="#" data-open-article>Proje ve Ağır Yük Taşımacılığında Güzergâh Planlaması</a></h3>
+            <p class="card__excerpt">Gabari dışı sanayi yüklerinde lowbed seçimi, yol izinleri ve güvenli yük sabitleme standartları.</p>
+            <a class="link-arrow" href="#" data-open-article><span data-i18n="cta_read_more">Devamını oku</span> →</a>
+          </div>
+        </article>
+
+        <article class="card reveal" data-blog-card data-blog-cat="rehber"
+          data-title="3D Yük Optimizasyonu ile Lojistik Maliyetlerini Düşürmenin Yolları"
           data-meta="Lojistik Rehberi · 16 Eylül 2026 · 5 dk"
-          data-body="<p>Doğru palet istifleme, 3D hacim optimizasyonu, parsiyel konsolidasyon ve ön belge kontrolü ile yıllık lojistik bütçenizde ciddi tasarruf sağlayabilirsiniz.</p><p>Anasayfamızdaki 3D + WebAssembly Treyler Simülatörü ile yükleme verimliliğinizi saniyeler içinde görebilirsiniz.</p>">
-          <a class="card__media" href="#" data-open-article><img src="./assets/img/svc-depo.jpg" alt="Lojistik maliyet optimizasyonu" loading="lazy"></a>
+          data-body="<p>Doğru Euro palet dizilimi, 3D hacim optimizasyonu, parsiyel grupaj ve gerçekçi rota planlamasıyla yıllık nakliye bütçenizde ciddi tasarruf sağlayabilirsiniz.</p><p>Anasayfamızdaki 3D GLB Tır + WebAssembly Simülatörü ile yükünüzün treyler içi dağılımını ve tonaj dengesini saniyeler içinde görebilirsiniz.</p>">
+          <a class="card__media" href="#" data-open-article><img src="./assets/img/about-hq.jpg" alt="3D yük optimizasyonu" loading="lazy"></a>
           <div class="card__body">
             <p class="card__meta"><span class="chip">Lojistik Rehberi</span><time datetime="2026-09-16">16 Eylül 2026</time><span>· 5 dk</span></p>
-            <h3 class="card__title"><a href="#" data-open-article>Lojistik Maliyetlerini Düşürmenin 8 Etkili Yolu</a></h3>
-            <p class="card__excerpt">Navlundan depolamaya, 3D palet yerleşiminden rota planlamaya kadar pratik maliyet azaltma stratejileri.</p>
-            <a class="link-arrow" href="#" data-open-article>Devamını oku →</a>
+            <h3 class="card__title"><a href="#" data-open-article>3D Yük Optimizasyonu ile Lojistik Maliyetlerini Düşürmenin Yolları</a></h3>
+            <p class="card__excerpt">Doğru palet yerleşimi, tonaj dengesi ve akıllı rota seçimiyle pratik nakliye tasarrufu yöntemleri.</p>
+            <a class="link-arrow" href="#" data-open-article><span data-i18n="cta_read_more">Devamını oku</span> →</a>
           </div>
         </article>
       </div>
@@ -186,23 +182,21 @@
         <button class="article-dialog__close" type="button" aria-label="Kapat">✕</button>
       </div>
       <div class="prose" data-art-body></div>
-      <div style="margin-top:24px"><a class="btn btn--red" href="./teklif-alin.html">Ücretsiz Teklif Al</a></div>
+      <div style="margin-top:24px"><a class="btn btn--red" href="./teklif-alin.html" data-i18n="cta_free_quote">Ücretsiz Teklif Al</a></div>
     </div>
   </dialog>
 </main>
 
+<section class="cta-band"><div class="wrap cta-band__in"><div><p class="eyebrow eyebrow--light" data-i18n="cta_ready">Yükünüz hazır mı?</p><h2 class="cta-band__title" data-i18n-html="cta_band_h2">Yükünüz için size özel <span>taşıma teklifi</span> alın.</h2></div><div class="cta-band__actions"><a class="btn btn--red btn--lg" href="./teklif-alin.html" data-i18n="cta_free_quote">Ücretsiz Teklif Al</a><a class="btn btn--glass btn--lg" data-cfg-wa href="https://wa.me/905411086283" target="_blank" rel="noopener"><span>WhatsApp · 0541 108 62 83</span></a></div></div></section>
+
 <footer class="site-footer">
-  <div class="wrap compat-bar"><div class="compat-bar__info"><strong>Cihaz &amp; Araç Uyumluluk Motoru:</strong> <span id="compat-live-status">Algılanıyor…</span></div><div class="compat-bar__btns"><button type="button" data-compat-btn="auto" class="is-active">Otomatik</button><button type="button" data-compat-btn="ultra3d">Masaüstü 3D</button><button type="button" data-compat-btn="eco">Mobil / Düşük Güç</button><button type="button" data-compat-btn="vehicle">Araç İçi Kokpit HUD</button></div></div>
-  <div class="wrap site-footer__bottom"><p>© 2026 YKT Transporter (Yerlikaya Transport). Tüm hakları saklıdır.</p><p><a href="./index.html">Anasayfa</a> · <a href="./kvkk.html">KVKK</a></p></div>
+  <div class="wrap site-footer__bottom"><p data-i18n="ft_copy">© 2026 YKT Transporter (Yerlikaya Transport). Tüm hakları saklıdır.</p><p><a href="./index.html" data-i18n="nav_home">Anasayfa</a> · <a href="./iletisim.html" data-i18n="nav_contact">İletişim</a> · <a href="./kvkk.html" data-i18n="ft_kvkk">KVKK</a></p></div>
 </footer>
 
-<nav class="vehicle-dock"><a class="is-primary" href="./teklif-alin.html">Hızlı Teklif</a><a href="./index.html">Anasayfa</a><a data-cfg-phone href="tel:+903524449588">Operasyon Ara</a><button type="button" data-compat-btn="auto">Kokpitten Çık</button></nav>
-<script src="./assets/vendor/three.min.js" defer></script>
 <script src="./js/config.js" defer></script>
 <script src="./js/wasm-engine.js" defer></script>
 <script src="./js/compat-engine.js" defer></script>
 <script src="./js/i18n.js" defer></script>
-<script src="./js/three-scenes.js" defer></script>
 <script src="./js/app.js" defer></script>
 </body>
 </html>

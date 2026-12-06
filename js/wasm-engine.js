@@ -9,13 +9,17 @@
 
   const MODE_MAP = {
     "Karayolu Taşımacılığı": 0,
+    "Road Freight": 0,
+    "Straßentransport": 0,
     "Denizyolu Taşımacılığı": 1,
-    "Havayolu Taşımacılığı": 2,
-    "Demiryolu Taşımacılığı": 3,
+    "Sea Freight": 1,
+    "Seefracht": 1,
     "Proje Taşımacılığı": 4,
-    "Depo Yönetimi": 0,
+    "Project Cargo": 4,
+    "Projektlogistik": 4,
     "Uluslararası Ticaret": 0,
-    "Gümrük İşlemleri": 0
+    "International Trade": 0,
+    "Außenhandel": 0
   };
 
   function createFallbackEngine() {
@@ -177,7 +181,7 @@
   }
 
   const CITIES = {
-    kayseri: [38.7312, 35.4787], istanbul: [41.0082, 28.9784], ankara: [39.9334, 32.8597],
+    kayseri: [38.7595, 35.3834], istanbul: [41.0082, 28.9784], ankara: [39.9334, 32.8597],
     izmir: [38.4237, 27.1428], mersin: [36.8121, 34.6415], bursa: [40.1885, 29.0610],
     gaziantep: [37.0662, 37.3833], konya: [37.8746, 32.4932], adana: [37.0000, 35.3213],
     munih: [48.1351, 11.5820], munich: [48.1351, 11.5820], almanya: [50.1109, 8.6821],
@@ -221,7 +225,7 @@
     async estimateShipment({ from, to, modeName, weightKg = 8500, volumeM3 = 36, hazmat = 0, insured = 0, customs = 1, express = 0 }) {
       const eng = await initWasmEngine();
       const mode = typeof modeName === "number" ? modeName : (MODE_MAP[modeName] ?? 0);
-      const c1 = resolveCoords(from, [38.7312, 35.4787]);
+      const c1 = resolveCoords(from, [38.7595, 35.3834]);
       const c2 = resolveCoords(to, [48.1351, 11.5820]);
       const straight = eng.approx_geodesic_km(c1[0], c1[1], c2[0], c2[1]);
       const routeKm = Math.round(eng.route_distance_km(Math.max(straight, 85), mode));
