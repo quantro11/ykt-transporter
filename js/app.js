@@ -81,7 +81,7 @@
   let ticking = false;
   const onScroll = () => {
     const y = window.scrollY || window.pageYOffset || 0;
-    if (header) header.classList.toggle("is-stuck", y > 130);
+    if (header && !header.classList.contains("is-solid")) header.classList.toggle("is-stuck", y > 130);
     body.classList.toggle("show-top", y > 620);
     const max = root.scrollHeight - window.innerHeight;
     root.style.setProperty("--scroll", max > 0 ? Math.min(1, y / max).toFixed(4) : "0");
