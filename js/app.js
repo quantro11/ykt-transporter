@@ -394,6 +394,7 @@
 
   /* 14. Şeffaf KVKK / Takipsiz Gizlilik Bilgi Şeridi */
   (() => {
+    if (d.querySelector(".error-page")) return;
     const KEY = "ykt_privacy_ack_v1";
     try { if (localStorage.getItem(KEY) === "1") return; } catch (_) {}
     const bar = d.createElement("aside");

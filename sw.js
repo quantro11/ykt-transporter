@@ -1,4 +1,4 @@
-const CACHE_NAME = "ykt-transporter-v9";
+const CACHE_NAME = "ykt-transporter-v10";
 const OFFLINE_URL = "/offline.html";
 const STATIC_ASSETS = [
   OFFLINE_URL,

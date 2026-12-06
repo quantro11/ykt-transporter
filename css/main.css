@@ -1010,19 +1010,19 @@ html[data-theme="dark"] .error-code { background: linear-gradient(135deg, #8F9EF
 
 /* Şeffaf KVKK & Çerezsiz Gizlilik Şeridi */
 .privacy-bar {
-  position: fixed; left: 20px; bottom: 20px; z-index: 65; max-width: 420px;
-  padding: 14px 16px; border-radius: 16px; background: rgba(13, 11, 43, .94); color: #E2E5F8;
+  position: fixed; left: 50%; bottom: 14px; translate: -50% 0; z-index: 65; width: min(640px, calc(100vw - 150px));
+  padding: 10px 14px; border-radius: 999px; background: rgba(13, 11, 43, .92); color: #E2E5F8;
   border: 1px solid rgba(255, 255, 255, .16); backdrop-filter: blur(12px);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, .45); display: flex; align-items: center; gap: 12px;
-  font-size: 13px; line-height: 1.45;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .42); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font-size: 12.5px; line-height: 1.35;
 }
 .privacy-bar a { color: #FF8A92; text-decoration: underline; font-weight: 600 }
 .privacy-bar button {
-  flex: none; padding: 7px 14px; border: 0; border-radius: 999px; background: var(--red);
-  color: #fff; font: 700 12.5px var(--f-head); cursor: pointer;
+  flex: none; padding: 6px 14px; border: 0; border-radius: 999px; background: var(--red);
+  color: #fff; font: 700 12px var(--f-head); cursor: pointer;
 }
 .privacy-bar button:hover { background: var(--red-600) }
-@media (max-width: 700px) { .privacy-bar { left: 12px; right: 70px; bottom: 12px; max-width: none; flex-wrap: wrap } }
+@media (max-width: 780px) { .privacy-bar { left: 12px; right: 68px; width: auto; translate: none; border-radius: 16px; flex-wrap: wrap } }
 
 /* Noscript Uyarısı */
 .noscript-bar { background: #E3000F; color: #fff; text-align: center; padding: 8px 16px; font: 600 13.5px var(--f-head) }
