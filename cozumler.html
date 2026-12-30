@@ -91,7 +91,7 @@
   <section class="section section--tight">
     <div class="wrap layout-side">
       <div>
-        <article class="prose" data-svc-panel="karayolu">
+        <article class="prose" id="karayolu" data-svc-panel="karayolu">
           <h2>01 · <span data-i18n="svc_road">Karayolu Taşımacılığı</span></h2>
           <img src="./assets/img/svc-karayolu.jpg" width="1376" height="768" alt="YKT Transporter Karayolu Taşımacılığı">
           <p data-i18n="sol_r_p">YKT Transporter (Yerlikaya Transport), Anbar Mah. Nakliyeciler Sitesi No:67 Melikgazi / Kayseri merkezinden Türkiye'nin 81 iline ve Avrupa, Balkanlar ile Avrasya koridorlarına düzenli komple (FTL), parsiyel (LTL) ve ekspres karayolu seferleri gerçekleştirir.</p>
@@ -104,7 +104,7 @@
           <p><a class="btn btn--red" href="./iletisim.html" data-i18n="cta_contact">Bize Ulaşın</a></p>
         </article>
 
-        <article class="prose" data-svc-panel="denizyolu" hidden>
+        <article class="prose" id="denizyolu" data-svc-panel="denizyolu" hidden>
           <h2>02 · <span data-i18n="svc_sea">Denizyolu Taşımacılığı</span></h2>
           <img src="./assets/img/svc-denizyolu.jpg" width="1264" height="848" alt="YKT Transporter Denizyolu Taşımacılığı">
           <p data-i18n="sol_s_p">Mersin, İzmir, Gemlik ve Marmara limanlarından dünya limanlarına FCL (tam konteyner) ve LCL (parsiyel konteyner) denizyolu taşımacılığı çözümleri sunuyoruz.</p>
@@ -116,7 +116,7 @@
           <p><a class="btn btn--red" href="./iletisim.html" data-i18n="cta_contact">Bize Ulaşın</a></p>
         </article>
 
-        <article class="prose" data-svc-panel="proje" hidden>
+        <article class="prose" id="proje" data-svc-panel="proje" hidden>
           <h2>03 · <span data-i18n="svc_project">Proje Taşımacılığı</span></h2>
           <img src="./assets/img/svc-proje.jpg" width="1200" height="805" alt="YKT Transporter Proje Taşımacılığı">
           <p data-i18n="sol_p_p">Fabrika makineleri, çelik konstrüksiyonlar, enerji ekipmanları ve gabari dışı ağır sanayi yükleriniz için güzergâh etüdü, eskort aracı ve özel lowbed taşımalarını planlıyoruz.</p>
@@ -128,7 +128,7 @@
           <p><a class="btn btn--red" href="./iletisim.html" data-i18n="cta_contact">Bize Ulaşın</a></p>
         </article>
 
-        <article class="prose" data-svc-panel="ticaret" hidden>
+        <article class="prose" id="ticaret" data-svc-panel="ticaret" hidden>
           <h2>04 · <span data-i18n="svc_trade">Uluslararası Ticaret</span></h2>
           <img src="./assets/img/svc-ticaret.jpg" width="1200" height="805" alt="YKT Transporter Uluslararası Ticaret">
           <p data-i18n="sol_t_p">İlk kez ihracat yapacak üreticilerden uluslararası pazarlara düzenli yük gönderen sanayicilere kadar Incoterms teslim şekli seçimi, rota analizi ve operasyon koordinasyonu sağlıyoruz.</p>
@@ -145,10 +145,10 @@
         <nav class="side-box side-nav" aria-label="Hizmet listesi">
           <p class="side-box__title" data-i18n="nav_solutions">Lojistik Çözümler</p>
           <ul>
-            <li data-svc-tab="karayolu" class="is-active"><button type="button">01 · <span data-i18n="svc_road">Karayolu Taşımacılığı</span></button></li>
-            <li data-svc-tab="denizyolu"><button type="button">02 · <span data-i18n="svc_sea">Denizyolu Taşımacılığı</span></button></li>
-            <li data-svc-tab="proje"><button type="button">03 · <span data-i18n="svc_project">Proje Taşımacılığı</span></button></li>
-            <li data-svc-tab="ticaret"><button type="button">04 · <span data-i18n="svc_trade">Uluslararası Ticaret</span></button></li>
+            <li data-svc-tab="karayolu" class="is-active"><button type="button" aria-pressed="true" aria-controls="karayolu">01 · <span data-i18n="svc_road">Karayolu Taşımacılığı</span></button></li>
+            <li data-svc-tab="denizyolu"><button type="button" aria-pressed="false" aria-controls="denizyolu">02 · <span data-i18n="svc_sea">Denizyolu Taşımacılığı</span></button></li>
+            <li data-svc-tab="proje"><button type="button" aria-pressed="false" aria-controls="proje">03 · <span data-i18n="svc_project">Proje Taşımacılığı</span></button></li>
+            <li data-svc-tab="ticaret"><button type="button" aria-pressed="false" aria-controls="ticaret">04 · <span data-i18n="svc_trade">Uluslararası Ticaret</span></button></li>
           </ul>
         </nav>
         <div class="side-box side-cta">

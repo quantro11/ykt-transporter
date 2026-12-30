@@ -103,19 +103,28 @@
   /* 2. Mobil Menü & Alt Menü */
   const burger = d.querySelector(".burger");
   const nav = d.getElementById("menu");
+  const menuLabel = open => {
+    const lang = window.YKT_I18N?.get() || "tr";
+    return ({ tr: ["Menüyü aç", "Menüyü kapat"], en: ["Open menu", "Close menu"], de: ["Menü öffnen", "Menü schließen"] }[lang])[open ? 1 : 0];
+  };
+  window.addEventListener("ykt:lang-change", () => { if (burger) burger.setAttribute("aria-label", menuLabel(body.classList.contains("menu-open"))); });
   const closeMenu = (restoreFocus = false) => {
     body.classList.remove("menu-open");
     if (burger) {
       burger.setAttribute("aria-expanded", "false");
-      burger.setAttribute("aria-label", "Menüyü aç");
+      burger.setAttribute("aria-label", menuLabel(false));
       if (restoreFocus) burger.focus();
     }
   };
+  const desktopMenu = window.matchMedia("(min-width: 1041px)");
+  const handleDesktopMenu = e => { if (e.matches) closeMenu(); };
+  if (desktopMenu.addEventListener) desktopMenu.addEventListener("change", handleDesktopMenu);
+  else if (desktopMenu.addListener) desktopMenu.addListener(handleDesktopMenu);
   if (burger) {
     burger.addEventListener("click", () => {
       const open = body.classList.toggle("menu-open");
       burger.setAttribute("aria-expanded", open ? "true" : "false");
-      burger.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
+      burger.setAttribute("aria-label", menuLabel(open));
       if (open && nav) {
         const firstLink = nav.querySelector("a, button");
         if (firstLink) firstLink.focus();
@@ -129,11 +138,11 @@
     }
     // WCAG Focus Trap inside open mobile drawer
     if (e.key === "Tab" && body.classList.contains("menu-open") && nav) {
-      const focusables = [burger, ...nav.querySelectorAll("a[href], button:not([disabled])")].filter(Boolean);
+      const focusables = [burger, ...nav.querySelectorAll("a[href], button:not([disabled])")].filter(el => el && el.getClientRects().length && getComputedStyle(el).visibility !== "hidden");
       if (!focusables.length) return;
-      const first = focusables[0], last = focusables[focusables.length - 1];
-      if (e.shiftKey && d.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && d.activeElement === last) { e.preventDefault(); first.focus(); }
+      const current = focusables.indexOf(d.activeElement);
+      const next = current < 0 ? 0 : (current + (e.shiftKey ? -1 : 1) + focusables.length) % focusables.length;
+      e.preventDefault(); focusables[next].focus();
     }
   });
   d.addEventListener("click", e => {
@@ -296,7 +305,11 @@
     const openSvc = slug => {
       const exists = [...svcPanels].some(p => p.dataset.svcPanel === slug);
       const target = exists ? slug : "karayolu";
-      svcTabs.forEach(li => li.classList.toggle("is-active", li.dataset.svcTab === target));
+      svcTabs.forEach(li => {
+        const active = li.dataset.svcTab === target;
+        li.classList.toggle("is-active", active);
+        li.querySelector("button")?.setAttribute("aria-pressed", String(active));
+      });
       svcPanels.forEach(p => { p.hidden = p.dataset.svcPanel !== target; });
     };
     svcTabs.forEach(li => {
@@ -308,6 +321,7 @@
     });
     const hash = location.hash.replace("#", "");
     openSvc(hash || "karayolu");
+    window.addEventListener("hashchange", () => openSvc(location.hash.slice(1)));
   }
 
   /* 12. Blog Kategori Filtreleme + Arama + Okuyucu Modal */

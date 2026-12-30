@@ -679,13 +679,13 @@
       de: { home: "Kayseri & Europa Logistik | YKT Transporter (Yerlikaya Transport)", kurumsal: "Unternehmen & Über uns | YKT Transporter", cozumler: "Logistiklösungen | YKT Transporter", filomuz: "Fuhrpark & 3D Galerie | YKT Transporter", blog: "Blog & Logistik-Ratgeber | YKT Transporter", iletisim: "Kontakt & 1:10.000 Karte | YKT Transporter", kvkk: "Datenschutz (KVKK) | YKT Transporter" }
     };
     const pKey = document.body.dataset.pageKey;
-    if (pKey && pageTitleMap[lang] && pageTitleMap[lang][pKey]) {
+    if (!document.querySelector("[data-article-lang]") && pKey && pageTitleMap[lang] && pageTitleMap[lang][pKey]) {
       document.title = pageTitleMap[lang][pKey];
     }
 
     document.querySelectorAll(".lang-switch").forEach(sw => {
       const curBtn = sw.querySelector(".lang-switch__btn");
-      if (curBtn) curBtn.innerHTML = `${FLAGS[lang].svg}<span class="lang-switch__code">${FLAGS[lang].code}</span>`;
+      if (curBtn) { curBtn.setAttribute("aria-label", ({tr:"Dil seçin",en:"Choose language",de:"Sprache auswählen"})[lang]); curBtn.innerHTML = `${FLAGS[lang].svg}<span class="lang-switch__code">${FLAGS[lang].code}</span>`; }
       sw.querySelectorAll("[data-lang]").forEach(opt => {
         opt.classList.toggle("is-current", opt.dataset.lang === lang);
       });
@@ -697,16 +697,21 @@
   function mountSwitchers() {
     document.querySelectorAll(".lang-switch").forEach(sw => {
       sw.innerHTML = `
-        <button class="lang-switch__btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Dil seçin">
+        <button class="lang-switch__btn" type="button" aria-expanded="false" aria-label="Dil seçin">
           ${FLAGS[current].svg}<span class="lang-switch__code">${FLAGS[current].code}</span>
         </button>
-        <div class="lang-switch__menu" role="listbox">
+        <div class="lang-switch__menu">
           ${Object.keys(FLAGS).map(k => `
             <button type="button" data-lang="${k}" class="${k === current ? "is-current" : ""}">
               ${FLAGS[k].svg}<span>${FLAGS[k].label}</span>
             </button>`).join("")}
         </div>`;
       const btn = sw.querySelector(".lang-switch__btn");
+      sw.addEventListener("keydown", e => {
+        if (e.key === "Escape" && sw.classList.contains("is-open")) {
+          e.stopPropagation(); sw.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); btn.focus();
+        }
+      });
       btn.addEventListener("click", e => {
         e.stopPropagation();
         const open = sw.classList.toggle("is-open");
@@ -717,6 +722,7 @@
           applyLang(opt.dataset.lang);
           sw.classList.remove("is-open");
           btn.setAttribute("aria-expanded", "false");
+          btn.focus();
         });
       });
     });
