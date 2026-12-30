@@ -220,6 +220,20 @@
       });
     }
     win.addEventListener("hashchange", enterGuide);
+    // An ordinary repeat activation of the current guide fragment does not
+    // emit hashchange. Re-enter the same informational preset and focus its
+    // heading, while preserving chosen topics and native modified/link navigation.
+    doc.addEventListener("click", ev => {
+      const link = ev.target.closest?.("a[href]");
+      if (!link || ev.defaultPrevented || ev.button !== 0 || ev.ctrlKey ||
+          ev.metaKey || ev.shiftKey || ev.altKey || (link.target && link.target !== "_self")) return;
+      const dest = new URL(link.href, win.location.href);
+      if (dest.origin !== win.location.origin || dest.pathname !== win.location.pathname ||
+          dest.search !== win.location.search || dest.hash !== win.location.hash ||
+          (!presetForHash(dest.hash) && dest.hash !== "#tasima-karsilastir")) return;
+      ev.preventDefault();
+      enterGuide();
+    });
     renderLanguage();
     root.querySelector("[data-compare-interactive]").hidden = false;
     doc.querySelectorAll("[data-compare-link]").forEach(el => { el.hidden = false; });
