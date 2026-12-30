@@ -103,31 +103,56 @@
   /* 2. Mobil Menü & Alt Menü */
   const burger = d.querySelector(".burger");
   const nav = d.getElementById("menu");
-  const menuLabel = open => {
-    const lang = window.YKT_I18N?.get() || "tr";
-    return ({ tr: ["Menüyü aç", "Menüyü kapat"], en: ["Open menu", "Close menu"], de: ["Menü öffnen", "Menü schließen"] }[lang])[open ? 1 : 0];
+  const menuLabels = {
+    tr: ["Menüyü aç", "Menüyü kapat"],
+    en: ["Open menu", "Close menu"],
+    de: ["Menü öffnen", "Menü schließen"]
   };
-  window.addEventListener("ykt:lang-change", () => { if (burger) burger.setAttribute("aria-label", menuLabel(body.classList.contains("menu-open"))); });
+  const mobileMenu = window.matchMedia("(max-width: 1040px)");
+  const updateMenuLabel = open => {
+    if (nav) nav.inert = mobileMenu.matches && !open;
+    if (!burger) return;
+    const labels = menuLabels[document.documentElement.lang] || menuLabels.tr;
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", labels[open ? 1 : 0]);
+  };
   const closeMenu = (restoreFocus = false) => {
     body.classList.remove("menu-open");
-    if (burger) {
-      burger.setAttribute("aria-expanded", "false");
-      burger.setAttribute("aria-label", menuLabel(false));
-      if (restoreFocus) burger.focus();
-    }
+    updateMenuLabel(false);
+    if (restoreFocus && burger) burger.focus();
   };
-  const desktopMenu = window.matchMedia("(min-width: 1041px)");
-  const handleDesktopMenu = e => { if (e.matches) closeMenu(); };
-  if (desktopMenu.addEventListener) desktopMenu.addEventListener("change", handleDesktopMenu);
-  else if (desktopMenu.addListener) desktopMenu.addListener(handleDesktopMenu);
   if (burger) {
+    updateMenuLabel(false);
+    window.addEventListener("ykt:lang-change", () => updateMenuLabel(body.classList.contains("menu-open")));
+    const onMobileBreakpoint = () => closeMenu();
+    if (mobileMenu.addEventListener) mobileMenu.addEventListener("change", onMobileBreakpoint);
+    else if (mobileMenu.addListener) mobileMenu.addListener(onMobileBreakpoint);
     burger.addEventListener("click", () => {
       const open = body.classList.toggle("menu-open");
-      burger.setAttribute("aria-expanded", open ? "true" : "false");
-      burger.setAttribute("aria-label", menuLabel(open));
+      updateMenuLabel(open);
       if (open && nav) {
         const firstLink = nav.querySelector("a, button");
-        if (firstLink) firstLink.focus();
+        const focusFirst = () => {
+          if (!body.classList.contains("menu-open") || !firstLink ||
+              (d.activeElement !== burger && d.activeElement !== body)) return;
+          firstLink.focus({ preventScroll: true });
+        };
+        // Flush the newly visible drawer before attempting focus, then retry
+        // at animation completion (or its bounded fallback). Never steal a
+        // focus the user has already moved into the drawer or elsewhere.
+        nav.getBoundingClientRect();
+        focusFirst();
+        window.requestAnimationFrame(focusFirst);
+        const onDrawerTransition = event => {
+          if (event.target !== nav || event.propertyName !== "transform") return;
+          nav.removeEventListener("transitionend", onDrawerTransition);
+          focusFirst();
+        };
+        nav.addEventListener("transitionend", onDrawerTransition);
+        window.setTimeout(() => {
+          nav.removeEventListener("transitionend", onDrawerTransition);
+          focusFirst();
+        }, 500);
       }
     });
   }
@@ -136,13 +161,17 @@
       closeMenu(true);
       return;
     }
-    // WCAG Focus Trap inside open mobile drawer
+    // Cycle through the actual visible drawer controls; hidden submenus and
+    // closed navigation never enter the keyboard sequence.
     if (e.key === "Tab" && body.classList.contains("menu-open") && nav) {
-      const focusables = [burger, ...nav.querySelectorAll("a[href], button:not([disabled])")].filter(el => el && el.getClientRects().length && getComputedStyle(el).visibility !== "hidden");
+      const focusables = [burger, ...nav.querySelectorAll("a[href], button:not([disabled])")]
+        .filter(el => el && el.getClientRects().length && getComputedStyle(el).visibility === "visible");
       if (!focusables.length) return;
-      const current = focusables.indexOf(d.activeElement);
-      const next = current < 0 ? 0 : (current + (e.shiftKey ? -1 : 1) + focusables.length) % focusables.length;
-      e.preventDefault(); focusables[next].focus();
+      const index = focusables.indexOf(d.activeElement);
+      const next = index < 0 ? (e.shiftKey ? focusables.length - 1 : 0) :
+        (index + (e.shiftKey ? -1 : 1) + focusables.length) % focusables.length;
+      e.preventDefault();
+      focusables[next].focus();
     }
   });
   d.addEventListener("click", e => {
@@ -302,15 +331,27 @@
   const svcTabs = d.querySelectorAll("[data-svc-tab]");
   const svcPanels = d.querySelectorAll("[data-svc-panel]");
   if (svcTabs.length && svcPanels.length) {
-    const openSvc = slug => {
-      const exists = [...svcPanels].some(p => p.dataset.svcPanel === slug);
-      const target = exists ? slug : "karayolu";
+    // Only known service slugs affect the panel. Guide links have their own
+    // fragments and must not reset a service chosen immediately beforehand.
+    const knownSvc = slug => [...svcPanels].some(p => p.dataset.svcPanel === slug);
+    const openSvc = (slug, moveFocus = false) => {
+      const target = knownSvc(slug) ? slug : "karayolu";
       svcTabs.forEach(li => {
         const active = li.dataset.svcTab === target;
         li.classList.toggle("is-active", active);
         li.querySelector("button")?.setAttribute("aria-pressed", String(active));
       });
       svcPanels.forEach(p => { p.hidden = p.dataset.svcPanel !== target; });
+      if (!moveFocus) return;
+      const panel = [...svcPanels].find(p => p.dataset.svcPanel === target);
+      const heading = panel?.querySelector("h2");
+      if (!heading) return;
+      heading.tabIndex = -1;
+      window.requestAnimationFrame(() => {
+        if (panel.hidden) return;
+        panel.scrollIntoView({ block: "start", behavior: "instant" });
+        heading.focus({ preventScroll: true });
+      });
     };
     svcTabs.forEach(li => {
       const btn = li.querySelector("button");
@@ -319,9 +360,28 @@
         history.replaceState(null, "", "#" + li.dataset.svcTab);
       });
     });
-    const hash = location.hash.replace("#", "");
-    openSvc(hash || "karayolu");
-    window.addEventListener("hashchange", () => openSvc(location.hash.slice(1)));
+    const hash = location.hash.slice(1);
+    openSvc(knownSvc(hash) ? hash : "karayolu", knownSvc(hash));
+    window.addEventListener("hashchange", () => {
+      const slug = location.hash.slice(1);
+      if (knownSvc(slug)) openSvc(slug, true);
+      else if (!slug) openSvc("karayolu");
+    });
+    // Mobile/desktop same-document nav service anchors must select the panel
+    // before moving focus; a second click of the current hash works as well.
+    nav?.addEventListener("click", e => {
+      const link = e.target.closest("a[href]");
+      if (!link || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      const dest = new URL(link.href, location.href);
+      const slug = dest.hash.slice(1);
+      if (dest.origin !== location.origin || dest.pathname !== location.pathname ||
+          !knownSvc(slug)) return;
+      e.preventDefault();
+      if (location.hash !== dest.hash) history.pushState(null, "", dest.hash);
+      if (body.classList.contains("menu-open")) closeMenu();
+      openSvc(slug, true);
+    });
+
   }
 
   /* 12. Blog Kategori Filtreleme + Arama + Okuyucu Modal */

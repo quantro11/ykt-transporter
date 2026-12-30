@@ -263,10 +263,11 @@ figure { margin: 0 }
   .nav {
     position: fixed; inset: 0 0 0 auto; width: min(380px, 88vw);
     background: var(--navy-900); padding: 110px 24px 30px;
-    transform: translateX(100%); visibility: hidden; transition: transform .45s var(--ease);
-    overflow-y: auto; z-index: -1;
+    transform: translateX(100%); transition: transform .45s var(--ease);
+    visibility: hidden; overflow-y: auto; z-index: -1;
   }
   .menu-open .nav { transform: none; visibility: visible }
+  body:not(.menu-open) .nav .sub-menu { visibility: hidden; transition: none }
   .menu-open .burger { background: rgba(255, 255, 255, .14) }
   .menu-open .burger span { background: #fff }
   .menu-open .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg) }
@@ -277,7 +278,7 @@ figure { margin: 0 }
   .menu-open .site-header.is-stuck { background: transparent; box-shadow: none; backdrop-filter: none }
   .nav__list { flex-direction: column; align-items: stretch; gap: 2px }
   .nav__list > li > a, .is-stuck .nav__list > li > a { color: #fff; font-size: 18px; padding: 14px 16px; justify-content: space-between }
-  .sub-menu { position: static; translate: none !important; opacity: 1; visibility: visible; box-shadow: none; background: rgba(255, 255, 255, .05); display: none; margin: 4px 0 8px }
+  .sub-menu { position: static; translate: none !important; opacity: 1; visibility: inherit; box-shadow: none; background: rgba(255, 255, 255, .05); display: none; margin: 4px 0 8px }
   .sub-menu.is-open { display: block }
   .sub-menu a { color: #D7D8EE }
   .sub-menu a:hover { background: rgba(255, 255, 255, .08); color: #fff }
@@ -286,7 +287,30 @@ figure { margin: 0 }
   body.menu-open { overflow: hidden }
   body.menu-open::after { content: ""; position: fixed; inset: 0; background: rgba(13, 11, 43, .55); z-index: 40 }
 }
-@media (max-width: 520px) { .brand { width: 190px } }
+/* Narrow widths must reserve room for language, theme and menu controls.
+   Keep all three buttons visible instead of clipping them beyond the viewport. */
+@media (max-width: 1040px) {
+  .site-header__cta { flex: none; }
+  .site-header__cta .lang-switch__btn, .site-header__cta .theme-toggle, .site-header__cta .burger {
+    min-width: 44px; min-height: 44px; flex-shrink: 0;
+  }
+}
+@media (max-width: 520px) {
+  .site-header__in { gap: 8px; }
+  .site-header .brand { flex: 1 1 auto; width: auto; min-width: 0; gap: 6px; }
+  .site-header .brand__badge { flex: 0 0 38px; width: 38px; height: 38px; }
+  .site-header .brand__text { min-width: 0; }
+  .site-header .brand__name { font-size: clamp(11px, 3.5vw, 15px); line-height: 1.12; }
+  .site-header .brand__name b { display: block; }
+  .site-header .brand__sub { font-size: 8.5px; letter-spacing: .06em; }
+  .site-header__cta { gap: 6px; margin-left: 0; }
+  .site-header__cta .lang-switch__btn { padding: 4px 6px; gap: 4px; }
+  .site-header__cta .lang-switch__btn svg { width: 16px; height: 16px; }
+  .site-header__cta .theme-toggle, .site-header__cta .burger { width: 44px; height: 44px; }
+}
+@media (max-width: 360px) {
+  .site-header .brand__sub { display: none; }
+}
 
 /* =====================================================================
    HERO (Temiz Tam Ekran Fotoğraf Slayt Geçişi — WebGL Çakışması Yok)
@@ -953,6 +977,11 @@ html[data-theme="dark"] .ykt-popup strong { color: #FFFFFF }
 html[data-theme="dark"] .ykt-popup p { color: #C4C8E2 }
 html[data-theme="dark"] .ykt-popup a { color: #90A4FF }
 @media (max-width: 1040px) {
+  /* The open drawer is dark even when the sticky page header is light. */
+  .menu-open .site-header.is-stuck .lang-switch__btn,
+  .menu-open .site-header.is-stuck .theme-toggle {
+    color: #fff; border-color: rgba(255, 255, 255, .35);
+  }
   html[data-theme="dark"] .nav { background: #0E1128 }
   html[data-theme="dark"] .nav__list > li > a { color: #F2F4FF }
 }
@@ -1057,3 +1086,86 @@ html[data-theme="dark"] .error-code { background: linear-gradient(135deg, #8F9EF
   .section { padding: 20px 0 !important }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 11px; color: #555 }
 }
+
+/* Local service comparison — matches existing YKT cards and themes. */
+.solution-compare { scroll-margin-top: calc(var(--head-h) + 20px); }
+.solution-compare [hidden] { display: none !important; }
+.solution-compare__notice {
+  margin: 0 0 20px; border: 1px solid var(--line); border-inline-start: 4px solid var(--red);
+  padding: 14px 16px; border-radius: var(--radius-sm); background: var(--bg);
+  font-size: .93rem; color: var(--text);
+}
+.solution-compare__card {
+  padding: clamp(16px, 3vw, 30px); background: var(--bg); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm); min-width: 0;
+}
+.solution-compare__card--topics { margin-top: 18px; }
+.solution-compare__controls {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px;
+}
+.solution-compare__controls label { display: grid; gap: 5px; font-size: .9rem; color: var(--ink); font-weight: 700; min-width: 0; }
+.solution-compare__controls select {
+  width: 100%; min-width: 0; padding: 10px; min-height: 44px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--soft); color: var(--ink);
+  font-weight: 500;
+}
+.solution-compare__status { color: var(--muted); font-size: .88rem; margin: 10px 0; }
+.solution-compare__table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: .95rem; }
+.solution-compare__table th, .solution-compare__table td {
+  padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: start;
+  overflow-wrap: anywhere;
+}
+.solution-compare__table thead th { color: var(--ink); font-weight: 800; background: var(--soft); }
+.solution-compare__table th:first-child { width: 23%; }
+.solution-compare__table tbody th { color: var(--ink); font-weight: 700; }
+.solution-compare__table tbody tr:last-child > * { border-bottom: 0; }
+.solution-compare__checklist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.solution-compare__checklist label {
+  display: flex; gap: 10px; align-items: center; min-height: 44px;
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; background: var(--soft);
+  font-size: .95rem; color: var(--ink); overflow-wrap: anywhere;
+}
+.solution-compare__checklist input { accent-color: var(--red); flex: none; width: 19px; height: 19px; margin: 0; }
+.solution-compare__checklist label:focus-within { outline: 2px solid var(--red); outline-offset: 2px; }
+.solution-compare__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.solution-compare__actions button { white-space: normal; text-align: center; }
+.solution-compare__actions button:disabled { opacity: .55; cursor: not-allowed; }
+.solution-compare__reset { border: 1px solid var(--line); background: var(--soft); color: var(--ink); }
+.solution-compare__privacy { font-size: .88rem; color: var(--muted); margin: 14px 0 0; }
+@media(max-width: 560px) {
+  .solution-compare__controls, .solution-compare__checklist { grid-template-columns: minmax(0, 1fr); }
+  .solution-compare__table { font-size: .84rem; }
+  .solution-compare__table th, .solution-compare__table td { padding: 8px 5px; }
+  .solution-compare__table th:first-child { width: 26%; }
+  .solution-compare__actions button { width: 100%; }
+}
+
+/* Service guide discovery: two direct, keyboard-accessible educational entry points. */
+.guide-entry {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px;
+  margin: 0 0 24px; padding: clamp(18px, 3vw, 32px); border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--red); border-radius: var(--radius);
+  background: var(--soft); box-shadow: var(--shadow-sm);
+}
+.guide-entry__copy .eyebrow { margin-bottom: 8px; }
+.guide-entry__copy h3 { margin: 0 0 8px; font-size: clamp(1.15rem, 2vw, 1.5rem); color: var(--ink); }
+.guide-entry__copy p:last-child { margin: 0; color: var(--muted); }
+.guide-entry__actions { display: grid; gap: 10px; }
+.guide-entry__link, .guide-inline-link {
+  display: inline-flex; min-height: 44px; align-items: center; justify-content: center;
+  text-align: center; padding: 10px 16px; border: 1px solid var(--line);
+  border-radius: var(--radius-sm); background: var(--bg); color: var(--ink);
+  font-weight: 700; overflow-wrap: anywhere; text-decoration: none;
+}
+.guide-entry__link:hover, .guide-inline-link:hover { border-color: var(--red); color: var(--ink); }
+.guide-entry__link:focus-visible, .guide-inline-link:focus-visible, #compare-title:focus-visible {
+  outline: 3px solid var(--red); outline-offset: 4px;
+}
+.guide-anchor { display: block; height: 0; scroll-margin-top: calc(var(--head-h) + 20px); }
+@media (max-width: 720px) {
+  .guide-entry { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .guide-entry__link { width: 100%; }
+}
+
+/* Fixed-header clearance when a known service link opens its panel. */
+[data-svc-panel] { scroll-margin-top: calc(var(--head-h) + 20px); }

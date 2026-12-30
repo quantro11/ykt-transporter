@@ -102,6 +102,7 @@
             <li data-i18n-html="sol_r_4"><strong>7/24 GPS Takibi:</strong> Anlık konum paylaşımı ve doğrudan Kayseri operasyon ekibinden bilgilendirme.</li>
           </ul>
           <p><a class="btn btn--red" href="./iletisim.html" data-i18n="cta_contact">Bize Ulaşın</a></p>
+          <p><a class="guide-inline-link" href="#tasima-karsilastir-road" data-i18n="guide_entry_road">FTL / LTL karşılaştır</a></p>
         </article>
 
         <article class="prose" id="denizyolu" data-svc-panel="denizyolu" hidden>
@@ -114,6 +115,7 @@
             <li data-i18n="sol_s_3">Liman ön-son karayolu bağlantısı, konşimento takibi ve şeffaf süreç bilgilendirmesi.</li>
           </ul>
           <p><a class="btn btn--red" href="./iletisim.html" data-i18n="cta_contact">Bize Ulaşın</a></p>
+          <p><a class="guide-inline-link" href="#tasima-karsilastir-sea" data-i18n="guide_entry_sea">FCL / LCL karşılaştır</a></p>
         </article>
 
         <article class="prose" id="proje" data-svc-panel="proje" hidden>
@@ -149,6 +151,7 @@
             <li data-svc-tab="denizyolu"><button type="button" aria-pressed="false" aria-controls="denizyolu">02 · <span data-i18n="svc_sea">Denizyolu Taşımacılığı</span></button></li>
             <li data-svc-tab="proje"><button type="button" aria-pressed="false" aria-controls="proje">03 · <span data-i18n="svc_project">Proje Taşımacılığı</span></button></li>
             <li data-svc-tab="ticaret"><button type="button" aria-pressed="false" aria-controls="ticaret">04 · <span data-i18n="svc_trade">Uluslararası Ticaret</span></button></li>
+            <li><a href="#tasima-karsilastir" data-compare-link hidden>Hizmet Rehberi</a></li>
           </ul>
         </nav>
         <div class="side-box side-cta">
@@ -158,6 +161,47 @@
           <a class="side-cta__phone" data-cfg-phone href="tel:+905411086283">0541 108 62 83</a>
         </div>
       </aside>
+    </div>
+  </section>
+
+  <section id="tasima-karsilastir" class="section section--tight section--soft solution-compare" aria-labelledby="compare-title">
+    <span id="tasima-karsilastir-road" class="guide-anchor" aria-hidden="true"></span>
+    <span id="tasima-karsilastir-sea" class="guide-anchor" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-compare-text="eyebrow">HİZMET REHBERİ</p>
+          <h2 class="h2" id="compare-title" tabindex="-1" data-compare-text="title">Taşıma türlerini yan yana tanıyın.</h2>
+        </div>
+        <p class="section-head__text" data-compare-text="intro">Karayolu ve denizyolundaki dört terimin anlamını karşılaştırın; görüşmek istediğiniz genel başlıkları seçin.</p>
+      </div>
+      <p class="solution-compare__notice" id="compare-notice" data-compare-text="notice">Bilgilendirme amaçlıdır. Fiyat, teklif, müsaitlik, süre, kapasite, rota veya güvenli taşıma kararı üretmez. Gerçek gönderi bilgisi girilmez.</p>
+      <noscript><p>JavaScript kapalıyken yukarıdaki hizmet açıklamalarını inceleyebilirsiniz.</p></noscript>
+      <div data-compare-interactive hidden>
+        <div class="solution-compare__card">
+          <div class="solution-compare__controls">
+            <label for="compare-first"><span data-compare-text="first">İlk taşıma türü</span><select id="compare-first" aria-describedby="compare-notice"></select></label>
+            <label for="compare-second"><span data-compare-text="second">İkinci taşıma türü</span><select id="compare-second" aria-describedby="compare-notice"></select></label>
+          </div>
+          <p id="compare-status" class="solution-compare__status" role="status" aria-live="polite"></p>
+          <table id="compare-table" class="solution-compare__table">
+            <caption class="screen-reader-text" data-compare-text="table">Taşıma türlerinin karşılaştırması</caption>
+            <thead><tr><th scope="col" data-compare-text="field">Başlık</th><th scope="col" data-compare-head="first"></th><th scope="col" data-compare-head="second"></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="solution-compare__card solution-compare__card--topics">
+          <h3 data-compare-text="checklist">Görüşme başlıklarını seçin</h3>
+          <p data-compare-text="choiceHelp">İşaretlediğiniz başlıklardan cihazınızda bir örnek görüşme notu oluşturabilirsiniz.</p>
+          <div id="compare-checklist" class="solution-compare__checklist"></div>
+          <p id="compare-count" role="status" aria-live="polite" class="solution-compare__status"></p>
+          <div class="solution-compare__actions">
+            <button type="button" id="compare-download" class="btn btn--red" data-compare-text="download">Örnek notu indir (.txt)</button>
+            <button type="button" id="compare-reset" class="btn solution-compare__reset" data-compare-text="reset">Seçimleri sıfırla</button>
+          </div>
+          <p class="solution-compare__privacy" data-compare-text="noData">Seçimler bu sayfada kalır, sunucuya gönderilmez ve tarayıcı depolamasına yazılmaz.</p>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -173,5 +217,6 @@
 <script src="./js/compat-engine.js" defer></script>
 <script src="./js/i18n.js" defer></script>
 <script src="./js/app.js" defer></script>
+<script src="./js/solution-compare.js" defer></script>
 </body>
 </html>

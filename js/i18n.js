@@ -6,6 +6,12 @@
   const KEY = "ykt_lang_v2";
   const DICT = {
     tr: {
+      guide_entry_eyebrow: "HİZMET REHBERİ",
+      guide_entry_title: "Komple ve parsiyel taşıma arasındaki fark nedir?",
+      guide_entry_copy: "Dört terimi yan yana inceleyin. Bir görüşmeye hazırlanmak için kişisel gönderi bilgisi girmeden örnek not oluşturabilirsiniz.",
+      guide_entry_road: "FTL / LTL karşılaştır",
+      guide_entry_sea: "FCL / LCL karşılaştır",
+
       topbar_tag: "Kayseri'den Türkiye, Avrupa ve dünyaya güvenle taşıyoruz",
       nav_home: "Anasayfa",
       nav_about: "Kurumsal",
@@ -227,6 +233,12 @@
       veh_3: "YKT Ekspres Panelvan (6 Palet)"
     },
     en: {
+      guide_entry_eyebrow: "SERVICE GUIDE",
+      guide_entry_title: "What is the difference between dedicated and shared freight?",
+      guide_entry_copy: "Explore four terms side by side. Create a sample discussion note without entering personal shipment details.",
+      guide_entry_road: "Compare FTL / LTL",
+      guide_entry_sea: "Compare FCL / LCL",
+
       topbar_tag: "Delivering safely from Kayseri across Turkey, Europe & worldwide",
       nav_home: "Home",
       nav_about: "Corporate",
@@ -433,6 +445,12 @@
       veh_3: "YKT Express Van (6 Pallets)"
     },
     de: {
+      guide_entry_eyebrow: "LEISTUNGSLEITFADEN",
+      guide_entry_title: "Was unterscheidet Komplett- und Teilladungen?",
+      guide_entry_copy: "Vergleichen Sie vier Begriffe und erstellen Sie eine Beispiel-Gesprächsnotiz, ohne persönliche Sendungsdaten einzugeben.",
+      guide_entry_road: "FTL / LTL vergleichen",
+      guide_entry_sea: "FCL / LCL vergleichen",
+
       topbar_tag: "Sicher von Kayseri in die Türkei, nach Europa und weltweit",
       nav_home: "Startseite",
       nav_about: "Unternehmen",

@@ -1,4 +1,4 @@
-const CACHE_NAME = "ykt-transporter-v12";
+const CACHE_NAME = "ykt-transporter-v16";
 const OFFLINE_URL = "/offline.html";
 const STATIC_ASSETS = [
   OFFLINE_URL,
@@ -11,6 +11,7 @@ const STATIC_ASSETS = [
   "/js/i18n.js",
   "/js/lazy-media.js",
   "/js/app.js",
+  "/js/solution-compare.js",
   "/wasm/ykt_logistics_core.wasm",
   "/assets/fonts/inter-latin.woff2",
   "/assets/fonts/inter-latin-ext.woff2",

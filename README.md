@@ -43,6 +43,11 @@
 - Tüm sayfalarda eksiksiz Türkçe, İngilizce ve Almanca dil değişimi (`?lang=tr|en|de` ve `localStorage`).
 - Masaüstü, tablet, mobil (iOS/Android `viewport-fit=cover`) ve düşük GPU'lu tarayıcılara arka planda sessizce uyum sağlayan otomatik performans yönetimi, Service Worker (PWA) çevrimdışı önbellekleme ve WebAssembly JS yedeklemesi.
 
+### 5. Bilgilendirici Hizmet Karşılaştırması (`cozumler.html`)
+- FTL, LTL, FCL ve LCL terimlerini TR/EN/DE yan yana inceleme; genel görüşme başlıklarından yalnızca cihazda örnek TXT notu oluşturma.
+- Fiyat, teklif veya operasyonel taşıma kararı yoktur. Gerçek yük/konum/kişisel veri girişi yapılmaz; seçimler sunucuya gönderilmez veya tarayıcıya kalıcı yazılmaz.
+- Yerel doğrulama: `npm test` ve `npm run verify:wasm`.
+
 ---
 
 ## Yayınlama (Vercel & GitHub Pages)
