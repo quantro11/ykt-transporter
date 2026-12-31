@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "test": "node --test test/*.test.cjs",
-    "build": "echo \"Static Three.js + precompiled WebAssembly bundle ready\"",
+    "build": "node scripts/build-static.mjs",
     "verify:wasm": "node -e \"const fs=require('fs');const b=fs.readFileSync('wasm/ykt_logistics_core.wasm');if(!WebAssembly.validate(b))process.exit(1);console.log('WASM OK', new WebAssembly.Instance(new WebAssembly.Module(b)).exports.wasm_abi_version())\""
   },
   "keywords": [

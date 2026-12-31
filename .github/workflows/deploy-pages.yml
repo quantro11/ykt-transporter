@@ -61,3 +61,8 @@ jobs:
             }
             console.log("OK All " + htmlFiles.length + " HTML pages passed strict CSP, CLS width/height, link & zero-form gates!");
           '
+
+      - name: Build exact static output and run regression tests
+        run: |
+          npm run build
+          npm test
